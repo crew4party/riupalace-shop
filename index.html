@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RiuPalace Shirt – Bestellung</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.6rem;
+    }
+    .subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .img-card {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      cursor: zoom-in;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .img-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .img-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+    }
+    .img-caption {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin: 16px 0 6px;
+      font-size: 0.95rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 1rem;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    button[type="submit"] {
+      width: 100%;
+      margin-top: 24px;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 1.05rem;
+      cursor: pointer;
+    }
+    button[type="submit"]:hover {
+      background: var(--accent-hover);
+    }
+    button[type="submit"]:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+    .pay-note {
+      margin-top: 10px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open {
+      display: flex;
+    }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    @media (max-width: 560px) {
+      .gallery { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Verstecktes Standard-Formular für zuverlässige Netlify-Erkennung -->
+  <form name="riupalace-bestellung" netlify netlify-honeypot="bot-field" hidden>
+    <input type="text" name="groesse" />
+    <input type="text" name="name" />
+    <textarea name="lieferadresse"></textarea>
+    <input type="text" name="kontakt" />
+    <textarea name="hinweise"></textarea>
+  </form>
+
+  <div class="container">
+    <h1>RiuPalace Shirt – Sammelbestellung</h1>
+    <p class="subtitle">Klicke auf ein Bild zum Vergrößern. Wähle anschließend deine Größe und gib deine Daten ein.</p>
+
+    <div class="gallery">
+      <div class="img-card" onclick="openLightbox('Riu_vorne.png', 'Vorderseite')">
+        <img src="Riu_vorne.png" alt="Shirt Vorderseite" />
+        <div class="img-caption">Vorderseite (Klicken zum Vergrößern)</div>
+      </div>
+      <div class="img-card" onclick="openLightbox('Riu_hinten.png', 'Rückseite')">
+        <img src="Riu_hinten.png" alt="Shirt Rückseite" />
+        <div class="img-caption">Rückseite (Klicken zum Vergrößern)</div>
+      </div>
+    </div>
+
+    <form id="order-form" name="riupalace-bestellung" method="POST" action="/danke.html" data-netlify="true">
+      <input type="hidden" name="form-name" value="riupalace-bestellung" />
+
+      <label for="groesse">Größe & Preis</label>
+      <select id="groesse" name="groesse" required>
+        <option value="S (24,99 €)">S (24,99 €)</option>
+        <option value="M (24,99 €)" selected>M (24,99 €)</option>
+        <option value="L (24,99 €)">L (24,99 €)</option>
+        <option value="XL (24,99 €)">XL (24,99 €)</option>
+        <option value="XXL (24,99 €)">XXL (24,99 €)</option>
+        <option value="3XL (27,99 €)">3XL (27,99 €)</option>
+      </select>
+
+      <label for="name">Dein Name</label>
+      <input id="name" name="name" type="text" required placeholder="Vor- und Nachname" />
+
+      <label for="lieferadresse">Lieferadresse</label>
+      <textarea id="lieferadresse" name="lieferadresse" rows="2" required placeholder="Straße, Hausnummer, PLZ, Ort (nur Deutschland – z. B. Mallorca nach Absprache)"></textarea>
+
+      <label for="kontakt">E-Mail oder Handynummer (für Rückfragen)</label>
+      <input id="kontakt" name="kontakt" type="text" required placeholder="z. B. 0171 ... oder name@mail.de" />
+
+      <label for="hinweise">Hinweise (optional)</label>
+      <textarea id="hinweise" name="hinweise" rows="2" placeholder="Optionaler Hinweis zur Bestellung"></textarea>
+
+      <button id="submit-btn" type="submit">Bestellung absenden</button>
+      <div class="pay-note">Jedes Shirt wird extra für dich angefertigt – ein Umtausch ist deshalb ausgeschlossen. Die Produktion erfolgt erst nach Geldeingang. Lieferungen sind nur nach Deutschland möglich – Lieferungen z. B. nach Mallorca nur nach Absprache.</div>
+    </form>
+  </div>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="" />
+  </div>
+
+  <script>
+    function openLightbox(src, alt) {
+      const lb = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      img.src = src;
+      img.alt = alt;
+      lb.classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    const form = document.getElementById('order-form');
+    const submitBtn = document.getElementById('submit-btn');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Wird gesendet...';
+
+      const formData = new FormData(form);
+      const encoded = new URLSearchParams(formData).toString();
+
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: encoded
+      })
+        .then(function () {
+          window.location.href = '/danke.html';
+        })
+        .catch(function () {
+          window.location.href = '/danke.html';
+        });
+    });
+  </script>
+</body>
+</html>

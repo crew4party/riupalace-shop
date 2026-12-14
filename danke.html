@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bestellung eingegangen – RiuPalace Shirt</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --paypal: #0070ba;
+      --paypal-hover: #005ea6;
+      --wa: #25d366;
+      --wa-hover: #1ebe5d;
+      --success: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 40px 16px;
+      line-height: 1.6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 560px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .icon {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: rgba(34, 197, 94, 0.15);
+      border: 2px solid var(--success);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 1.55rem;
+    }
+    p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .pay-box {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 20px 0 24px;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .btn-paypal {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 10px;
+      background: var(--paypal);
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+    .btn-paypal:hover {
+      background: var(--paypal-hover);
+    }
+    .btn-wa {
+      display: inline-block;
+      padding: 13px 24px;
+      border-radius: 10px;
+      background: var(--wa);
+      color: #0f172a;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+    .btn-wa:hover {
+      background: var(--wa-hover);
+    }
+    .btn-back {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .btn-back:hover {
+      background: var(--accent-hover);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">✓</div>
+    <h1>Danke für deine Bestellung!</h1>
+    <p>Deine Anfrage ist bei mir eingegangen. Die Produktion erfolgt erst nach Geldeingang.</p>
+
+    <div class="pay-box">
+      <strong>Wichtiger Hinweis zur Bezahlung &amp; Lieferung:</strong> Dein Shirt wird erst nach Zahlungseingang in die Produktion gegeben. Bezahlen kannst du bequem per PayPal über den Button unten oder nach Absprache. Lieferungen sind nur nach Deutschland möglich – Lieferungen z. B. nach Mallorca nur nach Absprache.
+    </div>
+
+    <div class="actions">
+      <a class="btn-paypal" href="https://paypal.me/AlexIde84" target="_blank" rel="noopener noreferrer">Jetzt direkt zu PayPal</a>
+      <a class="btn-wa" href="https://wa.me/491746245579?text=Hallo%20Alex%2C%20ich%20habe%20gerade%20ein%20RiuPalace%20Shirt%20bestellt%20und%20habe%20eine%20Frage." target="_blank" rel="noopener noreferrer">Rückfragen per WhatsApp</a>
+      <a class="btn-back" href="/">Noch ein Shirt bestellen</a>
+    </div>
+  </div>
+</body>
+</html>
