@@ -7,17 +7,30 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: #111; color: #fff; line-height: 1.5; padding: 2rem 1rem; }
-    .container { max-width: 1060px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 2.5rem; }
-    header h1 { font-size: 2.3rem; letter-spacing: 0.5px; }
-    header h1 span { color: #ff3b1f; }
-    header p { color: #bbb; margin-top: 0.4rem; }
+    .container { max-width: 1080px; margin: 0 auto; }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand-logo {
+      max-width: 420px;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    header p { color: #bbb; font-size: 0.95rem; }
 
     .gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-      margin-bottom: 2.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+      align-items: start;
     }
     .gallery figure {
       background: #1b1b1b;
@@ -27,33 +40,45 @@
     }
     .gallery img {
       width: 100%;
-      height: 360px;
-      object-fit: cover;
-      object-position: center;
+      height: auto;
       display: block;
     }
-    .gallery figcaption {
-      padding: 0.75rem 1rem;
-      font-size: 0.9rem;
-      color: #ccc;
-      text-align: center;
+    .gallery img.bg-focus {
+      object-position: top center;
     }
 
     .order-box {
       background: #1b1b1b;
       border: 1px solid #2a2a2a;
       border-radius: 12px;
-      padding: 1.75rem;
+      padding: 1.6rem;
     }
-    .order-box h2 { margin-bottom: 1rem; font-size: 1.4rem; }
+    .order-box h2 { margin-bottom: 1rem; font-size: 1.35rem; text-align: center; }
+
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.1rem;
     }
-    label { display: block; font-size: 0.85rem; color: #bbb; margin-bottom: 0.35rem; }
-    select, input {
+    .items-box {
+      border: 1px solid #2d2d2d;
+      border-radius: 10px;
+      padding: 1rem;
+      background: #151515;
+      margin-bottom: 1rem;
+    }
+    .item-row {
+      display: grid;
+      grid-template-columns: 1fr 120px auto;
+      gap: 0.75rem;
+      align-items: end;
+      margin-bottom: 0.75rem;
+    }
+    .item-row:last-of-type { margin-bottom: 0.5rem; }
+
+    label { display: block; font-size: 0.85rem; color: #bbb; margin-bottom: 0.3rem; }
+    select, input, textarea {
       width: 100%;
       padding: 0.65rem 0.8rem;
       border-radius: 8px;
@@ -62,15 +87,11 @@
       color: #fff;
       font-size: 1rem;
     }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-top: 1.25rem;
-    }
+    textarea { min-height: 76px; resize: vertical; }
+
     .btn {
       display: inline-block;
-      padding: 0.8rem 1.4rem;
+      padding: 0.8rem 1.35rem;
       border-radius: 8px;
       text-decoration: none;
       font-weight: 600;
@@ -78,108 +99,199 @@
       border: none;
       font-size: 0.95rem;
     }
+    .btn-add {
+      background: #2b2b2b;
+      color: #fff;
+      padding: 0.55rem 1rem;
+      font-size: 0.9rem;
+      margin-top: 0.4rem;
+    }
+    .btn-remove {
+      background: #3a1d1d;
+      color: #ffb3b3;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.9rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
     .btn-primary { background: #ff3b1f; color: #fff; }
     .btn-paypal { background: #0070ba; color: #fff; }
     .btn-whatsapp { background: #25d366; color: #111; }
-    footer {
-      text-align: center;
-      color: #888;
-      font-size: 0.85rem;
-      margin-top: 2rem;
+    .hint { color: #999; font-size: 0.85rem; margin-top: 0.9rem; text-align: center; }
+
+    @media (max-width: 600px) {
+      .item-row { grid-template-columns: 1fr 95px auto; gap: 0.5rem; }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>riu <span>Palace</span></h1>
-      <p>Legend of Playa de Palma · 1983 – 2015 · Offizielles T-Shirt</p>
+      <img src="Logo.jpg" alt="riu Palace Logo" class="brand-logo" />
+      <p>Legend of Playa de Palma · 1983 – 2015</p>
     </header>
 
-    <section class="gallery" aria-label="Produkt- und Lifestyle-Galerie">
-      <figure>
-        <img src="Riu_vorne.png" alt="Schwarzes riu Palace T-Shirt Vorderansicht mit Brustlogo" />
-        <figcaption>Vorderseite (Brustlogo)</figcaption>
-      </figure>
-      <figure>
-        <img src="Riu_hinten.png" alt="Schwarzes riu Palace T-Shirt Rückansicht mit Turm-Motiv" />
-        <figcaption>Rückseite (Klassik-Print)</figcaption>
-      </figure>
-      <figure>
-        <img src="Riu_braun.jpeg" alt="Schwarzes riu Palace T-Shirt auf warmem Steinhintergrund" />
-        <figcaption>Detail auf Steinhintergrund</figcaption>
-      </figure>
-      <figure>
-        <img src="Riu_grauerbg.jpeg" alt="Schwarzes riu Palace T-Shirt auf grauem Untergrund" />
-        <figcaption>Studio-Ansicht Grau</figcaption>
-      </figure>
-      <figure>
-        <img src="Riu_Mann_quer.jpeg" alt="Herren mit schwarzem riu Palace T-Shirt vor dem beleuchteten Eingang" />
-        <figcaption>Lifestyle – Herren vor dem Eingang</figcaption>
-      </figure>
-      <figure>
-        <img src="Riu_Frau.jpeg" alt="Frau beim Feiern mit schwarzem riu Palace T-Shirt vor der Schlager Suite" />
-        <figcaption>Lifestyle – Damen beim Feiern</figcaption>
-      </figure>
+    <section class="gallery" aria-label="Galerie">
+      <figure><img src="Riu_vorne.png" alt="riu Palace T-Shirt Vorderseite" /></figure>
+      <figure><img src="Riu_hinten.png" alt="riu Palace T-Shirt Rückseite" /></figure>
+      <figure><img src="Riu_braun.jpeg" alt="riu Palace T-Shirt auf Steinhintergrund" /></figure>
+      <figure><img src="Riu_grauerbg.jpeg" alt="riu Palace T-Shirt auf grauem Hintergrund" /></figure>
+      <figure><img src="Riu_Mann_quer.jpeg" alt="riu Palace T-Shirt vor dem Eingang" class="bg-focus" /></figure>
+      <figure><img src="Riu_Frau.jpeg" alt="riu Palace T-Shirt vor der Schlager Suite" class="bg-focus" /></figure>
     </section>
 
     <section class="order-box">
-      <h2>Jetzt bestellen</h2>
-      <form id="orderForm" action="danke.html" method="GET">
+      <h2>Bestellung per E-Mail</h2>
+      <form id="orderForm">
         <div class="form-grid">
           <div>
-            <label for="size">Größe</label>
-            <select id="size" name="size" required>
-              <option value="S">S</option>
-              <option value="M" selected>M</option>
-              <option value="L">L</option>
-              <option value="XL">XL</option>
-              <option value="XXL">XXL</option>
-            </select>
-          </div>
-          <div>
-            <label for="qty">Menge</label>
-            <input id="qty" name="qty" type="number" min="1" value="1" required />
-          </div>
-          <div>
-            <label for="name">Dein Name</label>
+            <label for="name">Name *</label>
             <input id="name" name="name" type="text" placeholder="Vor- und Nachname" required />
           </div>
           <div>
-            <label for="email">Deine E-Mail (optional)</label>
-            <input id="email" name="email" type="email" placeholder="name@beispiel.de" />
+            <label for="email">E-Mail *</label>
+            <input id="email" name="email" type="email" placeholder="deine@mail.de" required />
+          </div>
+          <div>
+            <label for="street">Straße &amp; Hausnummer *</label>
+            <input id="street" name="street" type="text" placeholder="Musterstraße 12" required />
+          </div>
+          <div>
+            <label for="city">PLZ &amp; Ort *</label>
+            <input id="city" name="city" type="text" placeholder="41812 Erkelenz" required />
           </div>
         </div>
 
-        <div class="actions">
-          <button type="submit" class="btn btn-primary">Bestellung absenden</button>
-          <a href="https://paypal.me/AlexIde84" target="_blank" rel="noopener" class="btn btn-paypal">Mit PayPal bezahlen</a>
-          <a id="waLink" href="https://wa.me/" target="_blank" rel="noopener" class="btn btn-whatsapp">Per WhatsApp anfragen</a>
+        <div class="items-box">
+          <div id="shirtRows">
+            <div class="item-row">
+              <div>
+                <label>Größe *</label>
+                <select class="shirt-size" required>
+                  <option value="S">S</option>
+                  <option value="M" selected>M</option>
+                  <option value="L">L</option>
+                  <option value="XL">XL</option>
+                  <option value="XXL">XXL</option>
+                </select>
+              </div>
+              <div>
+                <label>Menge *</label>
+                <input class="shirt-qty" type="number" min="1" value="1" required />
+              </div>
+              <button type="button" class="btn btn-remove" onclick="removeRow(this)" aria-label="Zeile entfernen">×</button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-add" onclick="addRow()">+ Weiteres Shirt hinzufügen</button>
         </div>
+
+        <div>
+          <label for="note">Anmerkung (optional)</label>
+          <textarea id="note" name="note" placeholder="Wünsche, Rückfragen ..."></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Bestellung per E-Mail senden</button>
+          <a href="https://paypal.me/AlexIde84" target="_blank" rel="noopener" class="btn btn-paypal">Mit PayPal bezahlen</a>
+          <a id="waBtn" href="https://wa.me/" target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp</a>
+        </div>
+        <p class="hint">Öffnet dein E-Mail-Programm mit allen Shirts und Adressdaten fertig ausgefüllt. Danach optional direkt über PayPal zahlen.</p>
       </form>
     </section>
-
-    <footer>
-      riupalace.shop · Manueller Bestellablauf über E-Mail, PayPal und WhatsApp
-    </footer>
   </div>
 
   <script>
-    const waLink = document.getElementById("waLink");
-    const sizeEl = document.getElementById("size");
-    const qtyEl = document.getElementById("qty");
-    const nameEl = document.getElementById("name");
+    const SHOP_EMAIL = "bestellung@riupalace.shop";
 
-    function updateWhatsApp() {
-      const text = encodeURIComponent(
-        `Hallo, ich möchte ein riu Palace T-Shirt anfragen: Größe ${sizeEl.value}, Menge ${qtyEl.value}, Name: ${nameEl.value || "-"}`
-      );
-      // Ergänze bei Bedarf deine Nummer hinter wa.me/, z. B. https://wa.me/491701234567?text=...
-      waLink.href = `https://wa.me/?text=${text}`;
+    const form = document.getElementById("orderForm");
+    const rowsContainer = document.getElementById("shirtRows");
+    const waBtn = document.getElementById("waBtn");
+
+    function addRow() {
+      const row = document.createElement("div");
+      row.className = "item-row";
+      row.innerHTML = `
+        <div>
+          <label>Größe *</label>
+          <select class="shirt-size" required>
+            <option value="S">S</option>
+            <option value="M" selected>M</option>
+            <option value="L">L</option>
+            <option value="XL">XL</option>
+            <option value="XXL">XXL</option>
+          </select>
+        </div>
+        <div>
+          <label>Menge *</label>
+          <input class="shirt-qty" type="number" min="1" value="1" required />
+        </div>
+        <button type="button" class="btn btn-remove" onclick="removeRow(this)" aria-label="Zeile entfernen">×</button>
+      `;
+      rowsContainer.appendChild(row);
+      syncWhatsApp();
     }
 
-    [sizeEl, qtyEl, nameEl].forEach((el) => el.addEventListener("input", updateWhatsApp));
-    updateWhatsApp();
+    function removeRow(btn) {
+      if (rowsContainer.children.length > 1) {
+        btn.parentElement.remove();
+        syncWhatsApp();
+      }
+    }
+
+    function getShirtsSummary() {
+      const rows = [...rowsContainer.querySelectorAll(".item-row")];
+      return rows.map((r, i) => {
+        const size = r.querySelector(".shirt-size").value;
+        const qty = r.querySelector(".shirt-qty").value || 1;
+        return `${i + 1}. ${qty}x Größe ${size}`;
+      });
+    }
+
+    function buildOrderText() {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const street = document.getElementById("street").value.trim();
+      const city = document.getElementById("city").value.trim();
+      const note = document.getElementById("note").value.trim();
+      const shirts = getShirtsSummary();
+      const totalQty = [...rowsContainer.querySelectorAll(".shirt-qty")]
+        .reduce((sum, el) => sum + (parseInt(el.value, 10) || 0), 0);
+
+      return [
+        "Neue Bestellung – riu Palace T-Shirt",
+        "-----------------------------------",
+        `Name: ${name || "-"}`,
+        `E-Mail: ${email || "-"}`,
+        `Adresse: ${street || "-"}, ${city || "-"}`,
+        "Shirts:",
+        ...shirts,
+        `Gesamtmenge: ${totalQty}`,
+        `Anmerkung: ${note || "-"}`,
+        "PayPal: https://paypal.me/AlexIde84"
+      ].join("\n");
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const totalQty = [...rowsContainer.querySelectorAll(".shirt-qty")]
+        .reduce((sum, el) => sum + (parseInt(el.value, 10) || 0), 0);
+      const subject = encodeURIComponent(`Bestellung riu Palace (${totalQty}x Shirt)`);
+      const body = encodeURIComponent(buildOrderText());
+      window.location.href = `mailto:${encodeURIComponent(SHOP_EMAIL)}?subject=${subject}&body=${body}`;
+    });
+
+    function syncWhatsApp() {
+      waBtn.href = `https://wa.me/?text=${encodeURIComponent(buildOrderText())}`;
+    }
+    form.addEventListener("input", syncWhatsApp);
+    syncWhatsApp();
   </script>
 </body>
 </html>
