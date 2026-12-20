@@ -4,10 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>riu Palace – Legend of Playa de Palma T-Shirt</title>
+  <link rel="icon" type="image/png" href="Logo.png" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: #111; color: #fff; line-height: 1.5; padding: 2rem 1rem; }
-    .container { max-width: 1080px; margin: 0 auto; }
+    .container { max-width: 1120px; margin: 0 auto; }
 
     header {
       text-align: center;
@@ -25,9 +26,10 @@
     }
     header p { color: #bbb; font-size: 0.95rem; }
 
+    /* Sauberes 3x2-Raster ohne Lücken */
     .gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 1rem;
       margin-bottom: 2.25rem;
       align-items: start;
@@ -45,6 +47,13 @@
     }
     .gallery img.bg-focus {
       object-position: top center;
+    }
+
+    @media (max-width: 900px) {
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .gallery { grid-template-columns: 1fr; }
     }
 
     .order-box {
@@ -134,15 +143,20 @@
 <body>
   <div class="container">
     <header>
-      <img src="Logo.jpg" alt="riu Palace Logo" class="brand-logo" />
+      <img
+        src="Logo.png"
+        alt="riu Palace Logo"
+        class="brand-logo"
+        onerror="this.onerror=null;this.src='Riu_vorne.png';"
+      />
       <p>Legend of Playa de Palma · 1983 – 2015</p>
     </header>
 
     <section class="gallery" aria-label="Galerie">
       <figure><img src="Riu_vorne.png" alt="riu Palace T-Shirt Vorderseite" /></figure>
       <figure><img src="Riu_hinten.png" alt="riu Palace T-Shirt Rückseite" /></figure>
-      <figure><img src="Riu_braun.jpeg" alt="riu Palace T-Shirt auf Steinhintergrund" /></figure>
       <figure><img src="Riu_grauerbg.jpeg" alt="riu Palace T-Shirt auf grauem Hintergrund" /></figure>
+      <figure><img src="Riu_braun.jpeg" alt="riu Palace T-Shirt auf Steinhintergrund" class="bg-focus" /></figure>
       <figure><img src="Riu_Mann_quer.jpeg" alt="riu Palace T-Shirt vor dem Eingang" class="bg-focus" /></figure>
       <figure><img src="Riu_Frau.jpeg" alt="riu Palace T-Shirt vor der Schlager Suite" class="bg-focus" /></figure>
     </section>
