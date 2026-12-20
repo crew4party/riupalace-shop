@@ -7,9 +7,9 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: #111; color: #fff; line-height: 1.5; padding: 2rem 1rem; }
-    .container { max-width: 960px; margin: 0 auto; }
+    .container { max-width: 1060px; margin: 0 auto; }
     header { text-align: center; margin-bottom: 2.5rem; }
-    header h1 { font-size: 2.2rem; letter-spacing: 0.5px; }
+    header h1 { font-size: 2.3rem; letter-spacing: 0.5px; }
     header h1 span { color: #ff3b1f; }
     header p { color: #bbb; margin-top: 0.4rem; }
 
@@ -27,7 +27,7 @@
     }
     .gallery img {
       width: 100%;
-      height: 420px;
+      height: 360px;
       object-fit: cover;
       object-position: center;
       display: block;
@@ -81,6 +81,12 @@
     .btn-primary { background: #ff3b1f; color: #fff; }
     .btn-paypal { background: #0070ba; color: #fff; }
     .btn-whatsapp { background: #25d366; color: #111; }
+    footer {
+      text-align: center;
+      color: #888;
+      font-size: 0.85rem;
+      margin-top: 2rem;
+    }
   </style>
 </head>
 <body>
@@ -90,22 +96,36 @@
       <p>Legend of Playa de Palma · 1983 – 2015 · Offizielles T-Shirt</p>
     </header>
 
-    <!-- Eingebundene Fotos -->
-    <section class="gallery">
+    <section class="gallery" aria-label="Produkt- und Lifestyle-Galerie">
       <figure>
-        <img src="Riu_Mann_quer.jpeg" alt="Schwarzes riu Palace T-Shirt – Rückenprint Herren vor dem beleuchteten Eingang" />
-        <figcaption>Rückenprint – Herren-Ansicht vor dem riu Palace</figcaption>
+        <img src="Riu_vorne.png" alt="Schwarzes riu Palace T-Shirt Vorderansicht mit Brustlogo" />
+        <figcaption>Vorderseite (Brustlogo)</figcaption>
       </figure>
       <figure>
-        <img src="Riu_Frau.jpeg" alt="Schwarzes riu Palace T-Shirt – Rückenprint Damen beim Feiern vor dem Eingang" />
-        <figcaption>Rückenprint – Damen-Ansicht vor der Schlager Suite</figcaption>
+        <img src="Riu_hinten.png" alt="Schwarzes riu Palace T-Shirt Rückansicht mit Turm-Motiv" />
+        <figcaption>Rückseite (Klassik-Print)</figcaption>
+      </figure>
+      <figure>
+        <img src="Riu_braun.jpeg" alt="Schwarzes riu Palace T-Shirt auf warmem Steinhintergrund" />
+        <figcaption>Detail auf Steinhintergrund</figcaption>
+      </figure>
+      <figure>
+        <img src="Riu_grauerbg.jpeg" alt="Schwarzes riu Palace T-Shirt auf grauem Untergrund" />
+        <figcaption>Studio-Ansicht Grau</figcaption>
+      </figure>
+      <figure>
+        <img src="Riu_Mann_quer.jpeg" alt="Herren mit schwarzem riu Palace T-Shirt vor dem beleuchteten Eingang" />
+        <figcaption>Lifestyle – Herren vor dem Eingang</figcaption>
+      </figure>
+      <figure>
+        <img src="Riu_Frau.jpeg" alt="Frau beim Feiern mit schwarzem riu Palace T-Shirt vor der Schlager Suite" />
+        <figcaption>Lifestyle – Damen beim Feiern</figcaption>
       </figure>
     </section>
 
-    <!-- Manueller Bestellablauf -->
     <section class="order-box">
       <h2>Jetzt bestellen</h2>
-      <form action="danke.html" method="GET">
+      <form id="orderForm" action="danke.html" method="GET">
         <div class="form-grid">
           <div>
             <label for="size">Größe</label>
@@ -125,15 +145,41 @@
             <label for="name">Dein Name</label>
             <input id="name" name="name" type="text" placeholder="Vor- und Nachname" required />
           </div>
+          <div>
+            <label for="email">Deine E-Mail (optional)</label>
+            <input id="email" name="email" type="email" placeholder="name@beispiel.de" />
+          </div>
         </div>
 
         <div class="actions">
           <button type="submit" class="btn btn-primary">Bestellung absenden</button>
           <a href="https://paypal.me/AlexIde84" target="_blank" rel="noopener" class="btn btn-paypal">Mit PayPal bezahlen</a>
-          <a href="https://wa.me/" target="_blank" rel="noopener" class="btn btn-whatsapp">Per WhatsApp anfragen</a>
+          <a id="waLink" href="https://wa.me/" target="_blank" rel="noopener" class="btn btn-whatsapp">Per WhatsApp anfragen</a>
         </div>
       </form>
     </section>
+
+    <footer>
+      riupalace.shop · Manueller Bestellablauf über E-Mail, PayPal und WhatsApp
+    </footer>
   </div>
+
+  <script>
+    const waLink = document.getElementById("waLink");
+    const sizeEl = document.getElementById("size");
+    const qtyEl = document.getElementById("qty");
+    const nameEl = document.getElementById("name");
+
+    function updateWhatsApp() {
+      const text = encodeURIComponent(
+        `Hallo, ich möchte ein riu Palace T-Shirt anfragen: Größe ${sizeEl.value}, Menge ${qtyEl.value}, Name: ${nameEl.value || "-"}`
+      );
+      // Ergänze bei Bedarf deine Nummer hinter wa.me/, z. B. https://wa.me/491701234567?text=...
+      waLink.href = `https://wa.me/?text=${text}`;
+    }
+
+    [sizeEl, qtyEl, nameEl].forEach((el) => el.addEventListener("input", updateWhatsApp));
+    updateWhatsApp();
+  </script>
 </body>
 </html>
