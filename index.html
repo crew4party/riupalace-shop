@@ -3,357 +3,111 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>riu Palace – Legend of Playa de Palma T-Shirt</title>
+  <title>riu Palace – Fanshirt</title>
   <link rel="icon" type="image/png" sizes="32x32" href="Logo.png?v=2" />
   <link rel="icon" type="image/png" sizes="192x192" href="Logo.png?v=2" />
   <link rel="apple-touch-icon" href="Logo.png?v=2" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     html { scroll-behavior: smooth; }
-    body { background: #000; color: #fff; line-height: 1.5; padding: 1.5rem 1rem 3rem; }
+    body { background: #000; color: #fff; line-height: 1.55; font-size: 16px; padding: 1.5rem 1rem 3rem; }
     .container { max-width: 1120px; margin: 0 auto; }
-
-    /* Topbar */
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1.5rem;
-      font-size: 0.9rem;
-      color: #aaa;
-    }
-    .topbar a {
-      color: #fff;
-      text-decoration: none;
-      border: 1px solid #2b2b2b;
-      padding: 0.45rem 0.9rem;
-      border-radius: 999px;
-      background: #0d0d0d;
-      white-space: nowrap;
-    }
-    .topbar a:hover { border-color: #ff3b1f; }
-
-    /* Header */
-    header {
-      text-align: center;
-      margin-bottom: 1.75rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.65rem;
-    }
-    .brand-logo {
-      max-width: 420px;
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-    .lead { color: #ccc; font-size: 1rem; max-width: 620px; }
-
-    /* Trust-Leiste */
-    .trust-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.5rem 1rem;
-      margin-bottom: 2rem;
-      font-size: 0.85rem;
-      color: #bbb;
-    }
-    .trust-row span {
-      background: #0d0d0d;
-      border: 1px solid #222;
-      padding: 0.4rem 0.75rem;
-      border-radius: 999px;
-    }
-
-    /* Galerie: 2 Zonen */
-    .hero-pair {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1rem;
-      margin-bottom: 1rem;
-    }
-    .story-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1rem;
-      margin-bottom: 2.25rem;
-    }
-    .media-card {
-      background: #0b0b0b;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid #222;
-      aspect-ratio: 3 / 4;
-      cursor: zoom-in;
-      position: relative;
-    }
-    .media-card.shirt-card {
-      background: #050505;
-    }
-    .media-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-      transition: transform 0.25s ease;
-    }
-    .media-card.shirt-card img {
-      object-fit: contain;
-      mix-blend-mode: lighten;
-      padding: 0.6rem;
-    }
-    .media-card:hover img { transform: scale(1.02); }
-
-    @media (max-width: 900px) {
-      .story-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 600px) {
-      .hero-pair { grid-template-columns: 1fr; }
-    }
-
-    /* Bestellbox */
-    .order-box {
-      background: #0d0d0d;
-      border: 1px solid #222;
-      border-radius: 14px;
-      padding: 1.6rem;
-    }
-    .order-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.75rem;
-      margin-bottom: 1.15rem;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid #202020;
-    }
-    .order-head h2 { font-size: 1.35rem; }
-    .price-tag { font-size: 1rem; color: #ff6a52; font-weight: 700; }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.9rem;
-      margin-bottom: 1.1rem;
-    }
-    .items-box {
-      border: 1px solid #242424;
-      border-radius: 10px;
-      padding: 1rem;
-      background: #080808;
-      margin-bottom: 1rem;
-    }
-    .item-row {
-      display: grid;
-      grid-template-columns: 1fr 120px auto;
-      gap: 0.75rem;
-      align-items: end;
-      margin-bottom: 0.75rem;
-    }
-    .item-row:last-of-type { margin-bottom: 0.5rem; }
-
-    label { display: block; font-size: 0.85rem; color: #bbb; margin-bottom: 0.3rem; }
-    select, input, textarea {
-      width: 100%;
-      padding: 0.65rem 0.8rem;
-      border-radius: 8px;
-      border: 1px solid #333;
-      background: #000;
-      color: #fff;
-      font-size: 1rem;
-    }
-    textarea { min-height: 76px; resize: vertical; }
-
-    .summary-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      margin-top: 0.85rem;
-      padding: 0.85rem 1rem;
-      border-radius: 8px;
-      background: #121212;
-      border: 1px solid #262626;
-      font-size: 0.95rem;
-    }
-    .summary-bar strong { color: #fff; }
-
-    details.size-guide {
-      margin-top: 0.9rem;
-      border: 1px solid #222;
-      border-radius: 8px;
-      background: #080808;
-      padding: 0.7rem 0.95rem;
-    }
-    details.size-guide summary {
-      cursor: pointer;
-      color: #ddd;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-    details.size-guide p {
-      color: #aaa;
-      font-size: 0.85rem;
-      margin-top: 0.55rem;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 0.82rem 1.35rem;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 600;
-      cursor: pointer;
-      border: none;
-      font-size: 0.95rem;
-    }
-    .btn-add { background: #222; color: #fff; padding: 0.55rem 1rem; font-size: 0.9rem; margin-top: 0.4rem; }
-    .btn-remove { background: #3a1d1d; color: #ffb3b3; padding: 0.65rem 0.85rem; font-size: 0.9rem; }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 0.75rem;
-      margin-top: 1.25rem;
-    }
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem; font-size: 1rem; color: #bbb; }
+    .topbar a { color: #fff; text-decoration: none; border: 1px solid #2b2b2b; padding: 0.5rem 1rem; border-radius: 999px; background: #0d0d0d; font-weight: 600; }
+    header { text-align: center; margin-bottom: 1.75rem; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
+    .brand-logo { max-width: 440px; width: 100%; height: auto; display: block; }
+    .hero-title { font-size: clamp(2.25rem, 6vw, 3.75rem); font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.05; }
+    .trust-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 1rem; margin-bottom: 2rem; font-size: 1rem; color: #ddd; }
+    .trust-row span { background: #0d0d0d; border: 1px solid #262626; padding: 0.45rem 0.9rem; border-radius: 999px; }
+    .gallery-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 2.25rem; }
+    .media-card { background: #0b0b0b; border-radius: 12px; overflow: hidden; border: 1px solid #222; aspect-ratio: 3 / 4; cursor: zoom-in; }
+    .media-card img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+    @media (max-width: 820px) { .gallery-strip { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto 2.25rem; } }
+    .order-box { background: #0d0d0d; border: 1px solid #262626; border-radius: 14px; padding: 1.75rem; font-size: 1.08rem; }
+    .order-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.75rem; margin-bottom: 0.9rem; padding-bottom: 0.9rem; border-bottom: 1px solid #222; }
+    .order-head h2 { font-size: 1.65rem; font-weight: 800; }
+    .price-tag { font-size: 1.2rem; color: #ff6a52; font-weight: 800; text-align: right; }
+    .price-sub { display: block; font-size: 0.95rem; color: #ccc; font-weight: 500; margin-top: 0.15rem; }
+    .steps-box { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem; }
+    .step-card { background: #131313; border: 1px solid #262626; border-radius: 10px; padding: 0.85rem 1rem; font-size: 0.98rem; color: #ddd; }
+    .step-card strong { color: #ff6a52; display: block; margin-bottom: 0.2rem; }
+    @media (max-width: 780px) { .steps-box { grid-template-columns: 1fr; } .price-tag { text-align: left; } }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; margin-bottom: 1.2rem; }
+    .items-box { border: 1px solid #292929; border-radius: 10px; padding: 1.1rem; background: #080808; margin-bottom: 1.1rem; }
+    .item-row { display: grid; grid-template-columns: 1fr 135px auto; gap: 0.75rem; align-items: end; margin-bottom: 0.75rem; }
+    label { display: block; font-size: 1rem; font-weight: 600; color: #ddd; margin-bottom: 0.4rem; }
+    select, input, textarea { width: 100%; padding: 0.8rem 0.95rem; border-radius: 8px; border: 1px solid #3a3a3a; background: #000; color: #fff; font-size: 1.1rem; }
+    textarea { min-height: 92px; resize: vertical; }
+    .summary-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-top: 1rem; padding: 1rem 1.15rem; border-radius: 8px; background: #141414; border: 1px solid #2b2b2b; font-size: 1.1rem; }
+    .shipping-note { width: 100%; font-size: 0.96rem; color: #bbb; }
+    .btn { display: inline-block; padding: 0.95rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 700; cursor: pointer; border: none; font-size: 1.08rem; }
+    .btn-add { background: #262626; color: #fff; padding: 0.7rem 1.15rem; font-size: 1rem; margin-top: 0.45rem; }
+    .btn-remove { background: #3a1d1d; color: #ffb3b3; padding: 0.78rem 1rem; font-size: 1.15rem; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; margin-top: 1.4rem; }
     .btn-primary { background: #ff3b1f; color: #fff; }
     .btn-paypal { background: #0070ba; color: #fff; }
     .btn-whatsapp { background: #25d366; color: #000; }
-    .btn-copy { background: #262626; color: #fff; }
-    .hint { color: #999; font-size: 0.85rem; margin-top: 0.9rem; text-align: center; }
-    .status-msg { color: #7ef29d; font-size: 0.88rem; text-align: center; min-height: 1.25rem; margin-top: 0.4rem; }
-
-    /* Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.92);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      z-index: 999;
-    }
+    .btn-copy { background: #2b2b2b; color: #fff; }
+    .status-msg { color: #7ef29d; font-size: 1.05rem; font-weight: 600; text-align: center; min-height: 1.4rem; margin-top: 0.75rem; }
+    .hint { color: #bbb; font-size: 1rem; margin-top: 0.75rem; text-align: center; }
+    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: none; align-items: center; justify-content: center; padding: 1.5rem; z-index: 999; }
     .lightbox.open { display: flex; }
-    .lightbox img {
-      max-width: 94vw;
-      max-height: 88vh;
-      border-radius: 10px;
-      border: 1px solid #333;
-      background: #000;
-    }
-    .lightbox-close {
-      position: fixed;
-      top: 1rem;
-      right: 1.25rem;
-      background: #1b1b1b;
-      color: #fff;
-      border: 1px solid #333;
-      border-radius: 999px;
-      width: 42px;
-      height: 42px;
-      font-size: 1.3rem;
-      cursor: pointer;
-    }
-
-    footer {
-      margin-top: 2.25rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid #1d1d1d;
-      text-align: center;
-      color: #888;
-      font-size: 0.82rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-    footer a { color: #bbb; text-decoration: none; margin: 0 0.5rem; }
-    footer a:hover { color: #fff; }
-
-    @media (max-width: 600px) {
-      .item-row { grid-template-columns: 1fr 95px auto; gap: 0.5rem; }
-    }
+    .lightbox img { max-width: 94vw; max-height: 88vh; border-radius: 10px; }
+    .lightbox-close { position: fixed; top: 1rem; right: 1.25rem; background: #1b1b1b; color: #fff; border: 1px solid #333; border-radius: 999px; width: 44px; height: 44px; font-size: 1.4rem; cursor: pointer; }
+    footer { margin-top: 2.25rem; padding-top: 1.25rem; border-top: 1px solid #1d1d1d; text-align: center; color: #999; font-size: 0.95rem; }
+    .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="topbar">
-      <span>riupalace.shop · Nostalgie-Edition</span>
+      <span>riupalace.shop</span>
       <a href="#bestellen">Zur Bestellung</a>
     </div>
 
     <header>
-      <img
-        src="Logo.png?v=2"
-        alt="riu Palace Logo"
-        class="brand-logo"
-      />
-      <p class="lead">Legend of Playa de Palma (1983 – 2015) – Schwarzes T-Shirt mit Brust- und Rückenprint.</p>
+      <img src="Logo.png?v=2" alt="riu Palace Logo" class="brand-logo" />
+      <h1 class="hero-title">Fanshirt</h1>
     </header>
 
-    <div class="trust-row" aria-label="Produktinfos">
+    <div class="trust-row">
       <span>Unisex Regular Fit (S–XXL)</span>
       <span>Druck auf Bestellung</span>
-      <span>E-Mail, PayPal &amp; WhatsApp</span>
+      <span>Versand DE inkl. · Ausland auf Anfrage</span>
     </div>
 
-    <section aria-label="Produkt- und Playa-Galerie">
-      <div class="hero-pair">
-        <figure class="media-card shirt-card" data-full="Riu_vorne.png?v=2">
-          <img src="Riu_vorne.png?v=2" alt="riu Palace T-Shirt Vorderseite" />
-        </figure>
-        <figure class="media-card shirt-card" data-full="Riu_hinten.png?v=2">
-          <img src="Riu_hinten.png?v=2" alt="riu Palace T-Shirt Rückseite" />
-        </figure>
-      </div>
-
-      <div class="story-strip">
-        <figure class="media-card" data-full="Riu_Mann_quer.jpeg?v=2">
-          <img src="Riu_Mann_quer.jpeg?v=2" alt="riu Palace vor dem Eingang" />
-        </figure>
-        <figure class="media-card" data-full="Riu_Frau.jpeg?v=2">
-          <img src="Riu_Frau.jpeg?v=2" alt="riu Palace vor der Schlager Suite" />
-        </figure>
-        <figure class="media-card" data-full="Riu_braun.jpeg?v=2">
-          <img src="Riu_braun.jpeg?v=2" alt="riu Palace auf Steinhintergrund" />
-        </figure>
-        <figure class="media-card" data-full="Riu_grauerbg.jpeg?v=2">
-          <img src="Riu_grauerbg.jpeg?v=2" alt="riu Palace auf grauem Hintergrund" />
-        </figure>
-      </div>
+    <section class="gallery-strip" aria-label="Galerie">
+      <figure class="media-card" data-full="Riu_Mann_quer.jpeg?v=2"><img src="Riu_Mann_quer.jpeg?v=2" alt="riu Palace vor dem Eingang" /></figure>
+      <figure class="media-card" data-full="Riu_Frau.jpeg?v=2"><img src="Riu_Frau.jpeg?v=2" alt="riu Palace vor der Schlager Suite" /></figure>
+      <figure class="media-card" data-full="Riu_braun.jpeg?v=2"><img src="Riu_braun.jpeg?v=2" alt="riu Palace auf Steinhintergrund" /></figure>
     </section>
 
     <section id="bestellen" class="order-box">
       <div class="order-head">
-        <h2>Bestellung per E-Mail</h2>
-        <span id="unitPriceLabel" class="price-tag"></span>
+        <h2>Bestellung</h2>
+        <div class="price-tag">
+          <span id="unitPriceLabel"></span>
+          <span class="price-sub">Preis inkl. Versand in Deutschland, alle anderen Länder auf Anfrage</span>
+        </div>
+      </div>
+
+      <div class="steps-box">
+        <div class="step-card"><strong>1. Ausfüllen</strong>Größen, Mengen und Lieferadresse eintragen.</div>
+        <div class="step-card"><strong>2. Absenden</strong>Geht direkt per E-Mail an uns.</div>
+        <div class="step-card"><strong>3. PayPal</strong>Danach öffnet sich PayPal (Ausland nach Rückfrage).</div>
       </div>
 
       <form id="orderForm">
+        <div class="hp-field" aria-hidden="true">
+          <label for="company">Firma</label>
+          <input id="company" name="company" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
         <div class="form-grid">
-          <div>
-            <label for="name">Name *</label>
-            <input id="name" name="name" type="text" placeholder="Vor- und Nachname" required />
-          </div>
-          <div>
-            <label for="email">E-Mail *</label>
-            <input id="email" name="email" type="email" placeholder="deine@mail.de" required />
-          </div>
-          <div>
-            <label for="street">Straße &amp; Hausnummer *</label>
-            <input id="street" name="street" type="text" placeholder="Musterstraße 12" required />
-          </div>
-          <div>
-            <label for="city">PLZ &amp; Ort *</label>
-            <input id="city" name="city" type="text" placeholder="41812 Erkelenz" required />
-          </div>
+          <div><label for="name">Name *</label><input id="name" name="name" type="text" required /></div>
+          <div><label for="email">E-Mail *</label><input id="email" name="email" type="email" required /></div>
+          <div><label for="street">Straße &amp; Hausnummer *</label><input id="street" name="street" type="text" required /></div>
+          <div><label for="city">PLZ, Ort &amp; Land *</label><input id="city" name="city" type="text" placeholder="41812 Erkelenz, Deutschland" required /></div>
         </div>
 
         <div class="items-box">
@@ -369,61 +123,49 @@
                   <option value="XXL">XXL</option>
                 </select>
               </div>
-              <div>
-                <label>Menge *</label>
-                <input class="shirt-qty" type="number" min="1" value="1" required />
-              </div>
-              <button type="button" class="btn btn-remove" onclick="removeRow(this)" aria-label="Zeile entfernen">×</button>
+              <div><label>Menge *</label><input class="shirt-qty" type="number" min="1" value="1" required /></div>
+              <button type="button" class="btn btn-remove" onclick="removeRow(this)">×</button>
             </div>
           </div>
           <button type="button" class="btn btn-add" onclick="addRow()">+ Weiteres Shirt hinzufügen</button>
         </div>
 
-        <div>
-          <label for="note">Anmerkung (optional)</label>
-          <textarea id="note" name="note" placeholder="Wünsche, Rückfragen ..."></textarea>
-        </div>
+        <div><label for="note">Anmerkung (optional)</label><textarea id="note" name="note" placeholder="Wünsche, Versandland falls nicht DE ..."></textarea></div>
 
         <div class="summary-bar">
           <span>Auswahl: <strong id="summaryQty">1 Shirt</strong></span>
-          <span>Richtwert: <strong id="summaryTotal">–</strong></span>
+          <span>Gesamt (DE): <strong id="summaryTotal">–</strong></span>
+          <span class="shipping-note">Preis inkl. Versand in Deutschland, alle anderen Länder auf Anfrage.</span>
         </div>
 
-        <details class="size-guide">
-          <summary>Größen- &amp; Passform-Hinweis</summary>
-          <p>Unisex Regular Fit. Falls du zwischen zwei Größen liegst oder es lockerer tragen möchtest, wähle im Zweifel eine Größe größer.</p>
-        </details>
-
         <div class="actions">
-          <button type="submit" class="btn btn-primary">Bestellung per E-Mail senden</button>
-          <button type="button" id="copyBtn" class="btn btn-copy">Bestelltext kopieren</button>
-          <a href="https://paypal.me/AlexIde84" target="_blank" rel="noopener" class="btn btn-paypal">Mit PayPal bezahlen</a>
+          <button type="submit" id="submitBtn" class="btn btn-primary">Bestellung absenden &amp; zu PayPal</button>
+          <a id="paypalBtn" href="https://paypal.me/AlexIde84" target="_blank" rel="noopener" class="btn btn-paypal">PayPal öffnen</a>
+          <button type="button" id="copyBtn" class="btn btn-copy">Text kopieren</button>
           <a id="waBtn" href="https://wa.me/" target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp</a>
         </div>
         <div id="statusMsg" class="status-msg" role="status"></div>
-        <p class="hint">Falls dein E-Mail-Programm nicht automatisch öffnet, nutze „Bestelltext kopieren“ oder WhatsApp.</p>
+        <p class="hint">Bei Lieferungen außerhalb Deutschlands bitte vorab die Versandkosten anfragen.</p>
       </form>
     </section>
 
-    <footer>
-      <div>
-        <a href="#impressum" onclick="alert('Impressum bitte mit deinen Kleingewerbe- und Kontaktdaten ergänzen.');return false;">Impressum</a>
-        <a href="#datenschutz" onclick="alert('Datenschutzhinweis bitte mit deinen Angaben ergänzen.');return false;">Datenschutz</a>
-      </div>
-      <div>Fan- &amp; Nostalgie-Merchandise · Keine offizielle Hotelbuchungsseite.</div>
-    </footer>
+    <footer>Fan- &amp; Nostalgie-Merchandise · Keine offizielle Hotelbuchungsseite.</footer>
   </div>
 
   <div id="lightbox" class="lightbox" aria-hidden="true">
-    <button type="button" id="lightboxClose" class="lightbox-close" aria-label="Schließen">×</button>
+    <button type="button" id="lightboxClose" class="lightbox-close">×</button>
     <img id="lightboxImg" src="" alt="Vergrößerte Ansicht" />
   </div>
 
   <script>
-    const SHOP_EMAIL = "bestellung@riupalace.shop";
+    const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+    const WEB3FORMS_ACCESS_KEY = "ca0ab702-7ced-4678-abec-c91f88123aea";
     const UNIT_PRICE_EUR = 24.90;
+    const PAYPAL_USER = "AlexIde84";
 
     const form = document.getElementById("orderForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const paypalBtn = document.getElementById("paypalBtn");
     const rowsContainer = document.getElementById("shirtRows");
     const waBtn = document.getElementById("waBtn");
     const copyBtn = document.getElementById("copyBtn");
@@ -432,140 +174,123 @@
     const summaryQty = document.getElementById("summaryQty");
     const summaryTotal = document.getElementById("summaryTotal");
 
-    function formatEur(val) {
-      return val.toLocaleString("de-DE", { style: "currency", currency: "EUR" });
+    const formatEur = (v) => v.toLocaleString("de-DE", { style: "currency", currency: "EUR" });
+    const getTotalQty = () => [...rowsContainer.querySelectorAll(".shirt-qty")].reduce((s, el) => s + Math.max(1, parseInt(el.value, 10) || 1), 0);
+    const getShirtsSummary = () => [...rowsContainer.querySelectorAll(".item-row")].map((r, i) => `${i + 1}. ${Math.max(1, parseInt(r.querySelector(".shirt-qty").value, 10) || 1)}x Größe ${r.querySelector(".shirt-size").value}`);
+
+    function isInternational() {
+      const text = `${document.getElementById("city").value} ${document.getElementById("note").value}`.toLowerCase();
+      return /(österreich|schweiz|mallorca|spanien|ausland|international)/i.test(text);
     }
 
-    function getTotalQty() {
-      return [...rowsContainer.querySelectorAll(".shirt-qty")]
-        .reduce((sum, el) => sum + Math.max(1, parseInt(el.value, 10) || 1), 0);
-    }
-
-    function getShirtsSummary() {
-      const rows = [...rowsContainer.querySelectorAll(".item-row")];
-      return rows.map((r, i) => {
-        const size = r.querySelector(".shirt-size").value;
-        const qty = Math.max(1, parseInt(r.querySelector(".shirt-qty").value, 10) || 1);
-        return `${i + 1}. ${qty}x Größe ${size}`;
-      });
+    function getPayPalUrl(totalEur, abroad) {
+      const base = `https://paypal.me/${encodeURIComponent(PAYPAL_USER)}`;
+      return abroad || !(totalEur > 0) ? base : `${base}/${totalEur.toFixed(2)}`;
     }
 
     function buildOrderText() {
-      const name = document.getElementById("name").value.trim();
-      const email = document.getElementById("email").value.trim();
-      const street = document.getElementById("street").value.trim();
-      const city = document.getElementById("city").value.trim();
-      const note = document.getElementById("note").value.trim();
-      const shirts = getShirtsSummary();
       const totalQty = getTotalQty();
-      const lines = [
-        "Neue Bestellung – riu Palace T-Shirt",
+      return [
+        "Neue Bestellung – riu Palace Fanshirt",
         "-----------------------------------",
-        `Name: ${name || "-"}`,
-        `E-Mail: ${email || "-"}`,
-        `Adresse: ${street || "-"}, ${city || "-"}`,
+        `Name: ${document.getElementById("name").value.trim() || "-"}`,
+        `E-Mail: ${document.getElementById("email").value.trim() || "-"}`,
+        `Adresse: ${document.getElementById("street").value.trim() || "-"}, ${document.getElementById("city").value.trim() || "-"}`,
         "Shirts:",
-        ...shirts,
-        `Gesamtmenge: ${totalQty}`
-      ];
-      if (UNIT_PRICE_EUR > 0) {
-        lines.push(`Richtwert: ${formatEur(totalQty * UNIT_PRICE_EUR)} (zzgl. ggf. Versand)`);
-      }
-      lines.push(`Anmerkung: ${note || "-"}`);
-      lines.push("PayPal: https://paypal.me/AlexIde84");
-      return lines.join("\n");
+        ...getShirtsSummary(),
+        `Gesamtmenge: ${totalQty}`,
+        `Preis (DE inkl. Versand): ${formatEur(totalQty * UNIT_PRICE_EUR)}`,
+        "Versand: Preis inkl. Versand in Deutschland, alle anderen Länder auf Anfrage",
+        `Anmerkung: ${document.getElementById("note").value.trim() || "-"}`
+      ].join("\n");
     }
 
     function syncUI() {
       const totalQty = getTotalQty();
+      const totalEur = totalQty * UNIT_PRICE_EUR;
+      const abroad = isInternational();
       summaryQty.textContent = `${totalQty} ${totalQty === 1 ? "Shirt" : "Shirts"}`;
-
-      if (UNIT_PRICE_EUR > 0) {
-        unitPriceLabel.textContent = `${formatEur(UNIT_PRICE_EUR)} / Shirt`;
-        summaryTotal.textContent = formatEur(totalQty * UNIT_PRICE_EUR);
-      } else {
-        unitPriceLabel.textContent = "";
-        summaryTotal.textContent = "auf Anfrage";
-      }
+      unitPriceLabel.textContent = `${formatEur(UNIT_PRICE_EUR)} / Shirt`;
+      summaryTotal.textContent = abroad ? "auf Anfrage" : formatEur(totalEur);
+      paypalBtn.href = getPayPalUrl(totalEur, abroad);
       waBtn.href = `https://wa.me/?text=${encodeURIComponent(buildOrderText())}`;
     }
 
     function addRow() {
       const row = document.createElement("div");
       row.className = "item-row";
-      row.innerHTML = `
-        <div>
-          <label>Größe *</label>
-          <select class="shirt-size" required>
-            <option value="S">S</option>
-            <option value="M" selected>M</option>
-            <option value="L">L</option>
-            <option value="XL">XL</option>
-            <option value="XXL">XXL</option>
-          </select>
-        </div>
-        <div>
-          <label>Menge *</label>
-          <input class="shirt-qty" type="number" min="1" value="1" required />
-        </div>
-        <button type="button" class="btn btn-remove" onclick="removeRow(this)" aria-label="Zeile entfernen">×</button>
-      `;
+      row.innerHTML = `<div><label>Größe *</label><select class="shirt-size" required><option value="S">S</option><option value="M" selected>M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option></select></div><div><label>Menge *</label><input class="shirt-qty" type="number" min="1" value="1" required /></div><button type="button" class="btn btn-remove" onclick="removeRow(this)">×</button>`;
       rowsContainer.appendChild(row);
       syncUI();
     }
 
     function removeRow(btn) {
-      if (rowsContainer.children.length > 1) {
-        btn.parentElement.remove();
-        syncUI();
-      }
+      if (rowsContainer.children.length > 1) { btn.parentElement.remove(); syncUI(); }
     }
 
-    form.addEventListener("submit", (e) => {
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
+      if (document.getElementById("company").value) return;
+
       const totalQty = getTotalQty();
-      const subject = encodeURIComponent(`Bestellung riu Palace (${totalQty}x Shirt)`);
-      const body = encodeURIComponent(buildOrderText());
-      window.location.href = `mailto:${encodeURIComponent(SHOP_EMAIL)}?subject=${subject}&body=${body}`;
+      const totalEur = totalQty * UNIT_PRICE_EUR;
+      const abroad = isInternational();
+      const paypalUrl = getPayPalUrl(totalEur, abroad);
+
+      submitBtn.disabled = true;
+      statusMsg.textContent = "Bestellung wird gesendet ...";
+
+      try {
+        const res = await fetch(WEB3FORMS_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            subject: `Bestellung riu Palace Fanshirt (${totalQty}x)`,
+            from_name: "riu Palace Shop",
+            name: document.getElementById("name").value.trim(),
+            email: document.getElementById("email").value.trim(),
+            message: buildOrderText()
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error("Fehler");
+
+        statusMsg.textContent = abroad
+          ? "Bestellung ist raus! Versand außerhalb DE wird nach Rückfrage berechnet."
+          : `Bestellung ist raus! PayPal öffnet sich mit ${formatEur(totalEur)} (DE inkl. Versand).`;
+        window.open(paypalUrl, "_blank", "noopener");
+        form.reset();
+        syncUI();
+      } catch {
+        statusMsg.textContent = "Versand fehlgeschlagen – nutze bitte „Text kopieren“ oder WhatsApp.";
+      } finally {
+        submitBtn.disabled = false;
+      }
     });
 
     copyBtn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(buildOrderText());
-        statusMsg.textContent = "Bestelltext in die Zwischenablage kopiert.";
+        statusMsg.textContent = "Bestelltext kopiert.";
       } catch {
-        statusMsg.textContent = "Kopieren nicht möglich – bitte Text manuell markieren.";
+        statusMsg.textContent = "Kopieren nicht möglich.";
       }
     });
 
     form.addEventListener("input", syncUI);
     syncUI();
 
-    // Lightbox
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightboxImg");
-    const lightboxClose = document.getElementById("lightboxClose");
-
     document.querySelectorAll(".media-card").forEach((card) => {
       card.addEventListener("click", () => {
         lightboxImg.src = card.dataset.full;
         lightbox.classList.add("open");
-        lightbox.setAttribute("aria-hidden", "false");
       });
     });
-
-    function closeLightbox() {
-      lightbox.classList.remove("open");
-      lightbox.setAttribute("aria-hidden", "true");
-    }
-
-    lightboxClose.addEventListener("click", closeLightbox);
-    lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox) closeLightbox();
-    });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeLightbox();
-    });
+    document.getElementById("lightboxClose").addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
   </script>
 </body>
 </html>
