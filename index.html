@@ -35,13 +35,13 @@
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.1rem; margin-bottom: 1.25rem; }
     .items-box { border: 1px solid #2b2b2b; border-radius: 10px; padding: 1.15rem; background: #080808; margin-bottom: 1.15rem; }
     .item-row { display: grid; grid-template-columns: 1fr 145px auto; gap: 0.8rem; align-items: end; margin-bottom: 0.8rem; }
-    label { display: block; font-size: 1.2rem; font-weight: 700; color: #f0f0f0; margin-bottom: 0.45rem; }
-    select, input, textarea { width: 100%; padding: 0.95rem 1.05rem; border-radius: 8px; border: 1px solid #444; background: #000; color: #fff; font-size: 1.35rem; }
-    textarea { min-height: 110px; resize: vertical; }
+    label { display: block; font-size: 1.25rem; font-weight: 700; color: #f0f0f0; margin-bottom: 0.45rem; }
+    select, input, textarea { width: 100%; padding: 1rem 1.1rem; border-radius: 8px; border: 1px solid #444; background: #000; color: #fff; font-size: 1.45rem; }
+    textarea { min-height: 115px; resize: vertical; }
     .summary-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-top: 1.1rem; padding: 1.05rem 1.2rem; border-radius: 8px; background: #141414; border: 1px solid #2e2e2e; font-size: 1.2rem; }
     .shipping-note { width: 100%; font-size: 1.05rem; color: #ccc; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 1.05rem 1.65rem; border-radius: 8px; text-decoration: none; font-weight: 800; cursor: pointer; border: none; font-size: 1.22rem; }
-    .btn-add { background: #262626; color: #fff; padding: 0.8rem 1.25rem; font-size: 1.12rem; margin-top: 0.45rem; }
+    .btn-add { background: #262626; color: #fff; padding: 0.8rem 1.25rem; font-size: 1.15rem; margin-top: 0.45rem; }
     .btn-remove { background: #3a1d1d; color: #ffb3b3; padding: 0.9rem 1.15rem; font-size: 1.3rem; }
     .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; margin-top: 1.45rem; }
     .btn-primary { background: #ff3b1f; color: #fff; }
@@ -49,8 +49,9 @@
     .btn-paypal { background: #0070ba; color: #fff; }
     .btn-whatsapp { background: #25d366; color: #000; }
     .btn-copy { background: #2b2b2b; color: #fff; }
-    .status-msg { color: #7ef29d; font-size: 1.18rem; font-weight: 700; text-align: center; min-height: 1.6rem; margin-top: 0.85rem; }
+    .status-msg { color: #7ef29d; font-size: 1.2rem; font-weight: 700; text-align: center; min-height: 1.6rem; margin-top: 0.85rem; }
     .status-msg.error { color: #ff8a80; }
+    .status-msg a { color: #7cc6ff; text-decoration: underline; margin-left: 0.35rem; }
     .hint { color: #d0d0d0; font-size: 1.08rem; margin-top: 0.8rem; text-align: center; }
     .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: none; align-items: center; justify-content: center; padding: 1.5rem; z-index: 999; }
     .lightbox.open { display: flex; }
@@ -74,14 +75,14 @@
 
     <div class="trust-row">
       <span>Unisex Regular Fit (S–XXL)</span>
-      <span>Einzelanfertigung · Vom Umtausch ausgeschlossen</span>
+      <span>Druck auf Bestellung</span>
       <span>Versand DE inkl. · Ausland auf Anfrage</span>
     </div>
 
     <section class="gallery-strip" aria-label="Galerie">
       <figure class="media-card" data-full="Riu_Mann_quer.jpeg?v=2"><img src="Riu_Mann_quer.jpeg?v=2" alt="riu Palace vor dem Eingang" /></figure>
-      <figure class="media-card" data-full="Riu_Frau.jpeg?v=2"><img src="Riu_Frau.jpeg?v=2" alt="riu Palace vor der Schlager Suite" /></figure>
       <figure class="media-card" data-full="Riu_braun.jpeg?v=2"><img src="Riu_braun.jpeg?v=2" alt="riu Palace auf Steinhintergrund" /></figure>
+      <figure class="media-card" data-full="Riu_Frau.jpeg?v=2"><img src="Riu_Frau.jpeg?v=2" alt="riu Palace vor der Schlager Suite" /></figure>
     </section>
 
     <section id="bestellen" class="order-box">
@@ -255,9 +256,6 @@
       const abroad = isInternational();
       const paypalUrl = getPayPalUrl(totalEur, abroad);
 
-      // Pop-up direkt beim Klick öffnen/vorbereiten, damit der Browser es nicht blockt
-      const paypalTab = window.open("", "_blank", "noopener");
-
       submitBtn.disabled = true;
       statusMsg.classList.remove("error");
       statusMsg.textContent = "Bestellung wird gesendet ...";
@@ -278,18 +276,22 @@
         const data = await res.json();
         if (!res.ok || !data.success) throw new Error(data.message || "Fehler");
 
-        if (paypalTab) {
-          paypalTab.location.href = paypalUrl;
-        }
-        statusMsg.textContent = abroad
-          ? "Bestellung ist raus! Versand außerhalb DE wird nach Rückfrage berechnet."
-          : `Bestellung ist raus! PayPal ist für ${formatEur(totalEur)} geöffnet (falls blockiert: „PayPal öffnen“ klicken).`;
+        const link = document.createElement("a");
+        link.href = paypalUrl;
+        link.target = "_blank";
+        link.rel = "noopener";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        statusMsg.innerHTML = abroad
+          ? `Bestellung ist raus! Versand außerhalb DE wird nach Rückfrage berechnet. <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal öffnen</a>`
+          : `Bestellung ist raus! <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal (${formatEur(totalEur)}) öffnen</a>`;
         form.reset();
         syncUI();
       } catch {
-        if (paypalTab) paypalTab.close();
         statusMsg.classList.add("error");
-        statusMsg.textContent = "Direktversand fehlgeschlagen – bitte „Text kopieren“ oder WhatsApp nutzen und danach „PayPal öffnen“ klicken.";
+        statusMsg.innerHTML = `Direktversand fehlgeschlagen – bitte „Text kopieren“ oder WhatsApp nutzen und danach <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal öffnen</a>.`;
       } finally {
         submitBtn.disabled = false;
       }
