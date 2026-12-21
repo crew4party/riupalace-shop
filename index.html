@@ -4,6 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>riu Palace – Fanshirt</title>
+  <meta name="description" content="riu Palace Fanshirt (nur in Schwarz, 100 % Baumwolle, 190 g/m², XS–5XL). Sammelbestellung inkl. DE-Versand, Lieferzeit bis zu 10 Werktage." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://riupalace.shop/" />
+  <meta property="og:title" content="riu Palace – Fanshirt" />
+  <meta property="og:description" content="Fanshirt nur in Schwarz · 100 % Baumwolle (190 g/m²) · XS–5XL · Sammelbestellung inkl. DE-Versand." />
+  <meta property="og:image" content="https://riupalace.shop/Logo.png?v=2" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="riu Palace – Fanshirt" />
+  <meta name="twitter:description" content="Fanshirt nur in Schwarz · 100 % Baumwolle (190 g/m²) · XS–5XL · Sammelbestellung inkl. DE-Versand." />
+  <meta name="twitter:image" content="https://riupalace.shop/Logo.png?v=2" />
   <link rel="icon" type="image/png" sizes="32x32" href="Logo.png?v=2" />
   <link rel="icon" type="image/png" sizes="192x192" href="Logo.png?v=2" />
   <link rel="apple-touch-icon" href="Logo.png?v=2" />
@@ -98,6 +108,7 @@
     </header>
 
     <div class="trust-row">
+      <span>Nur in Schwarz</span>
       <span>100 % Baumwolle · 190 g/m²</span>
       <span>Regular Fit (XS–5XL)</span>
       <span>Lieferzeit bis zu 10 Werktage</span>
@@ -118,7 +129,7 @@
         </div>
         <div class="price-tag">
           <span id="unitPriceLabel"></span>
-          <span class="price-sub">Preis inkl. Versand in Deutschland · 3XL +1,00 € · 4XL/5XL +3,50 € · Ausland auf Anfrage</span>
+          <span class="price-sub">Nur in Schwarz · Preis inkl. Versand in Deutschland · 3XL +1,00 € · 4XL/5XL +3,50 € · Ausland auf Anfrage</span>
         </div>
       </div>
 
@@ -151,7 +162,7 @@
           <div id="shirtRows">
             <div class="item-row">
               <div>
-                <label>Größe *</label>
+                <label>Größe (Schwarz) *</label>
                 <select class="shirt-size" required>
                   <option value="XS">XS</option>
                   <option value="S">S</option>
@@ -174,7 +185,7 @@
         <div><label for="note">Anmerkung (optional)</label><textarea id="note" name="note" placeholder="Wünsche, Versandland falls nicht DE ..."></textarea></div>
 
         <div class="summary-bar">
-          <span>Auswahl: <strong id="summaryQty">1 Shirt</strong></span>
+          <span>Auswahl: <strong id="summaryQty">1 Shirt (Schwarz)</strong></span>
           <span>Gesamt (DE): <strong id="summaryTotal">–</strong></span>
           <span class="shipping-note">Lieferzeit bis zu 10 Werktage · Wir sammeln Bestellungen für den besten Preis · DE inkl. Versand, Ausland auf Anfrage.</span>
         </div>
@@ -218,6 +229,7 @@
         </summary>
         <div class="specs-body">
           <div class="specs-grid">
+            <div class="spec-item"><span>Farbe</span><strong>Nur Schwarz</strong></div>
             <div class="spec-item"><span>Material</span><strong>100 % Baumwolle</strong></div>
             <div class="spec-item"><span>Grammatur</span><strong>190 g/m²</strong></div>
             <div class="spec-item"><span>Schnitt</span><strong>Regular (normal geschnitten)</strong></div>
@@ -273,7 +285,7 @@
     </section>
 
     <footer>
-      Fan- &amp; Nostalgie-Merchandise · Lieferzeit bis zu 10 Werktage · Jedes Shirt wird einzeln angefertigt und ist daher vom Umtausch ausgeschlossen · Keine offizielle Hotelbuchungsseite.
+      Fan- &amp; Nostalgie-Merchandise · Nur in Schwarz · Lieferzeit bis zu 10 Werktage · Jedes Shirt wird einzeln angefertigt und ist daher vom Umtausch ausgeschlossen · Keine offizielle Hotelbuchungsseite.
     </footer>
   </div>
 
@@ -284,6 +296,7 @@
 
   <script>
     const BASE_PRICE_EUR = 24.90;
+    const SHIRT_COLOR = "Schwarz";
     const SIZE_SURCHARGE_EUR = {
       XS: 0,
       S: 0,
@@ -315,6 +328,7 @@
     const specsToggleLabel = document.getElementById("specsToggleLabel");
 
     let currentOrderRef = "";
+    let lastSubmittedRef = "";
     let pendingSubmit = false;
 
     specsPanel.addEventListener("toggle", () => {
@@ -348,11 +362,11 @@
 
     const getTotalQty = () => getItems().reduce((s, item) => s + item.qty, 0);
     const getTotalEur = () => getItems().reduce((s, item) => s + item.lineTotal, 0);
-    const getShirtsSummary = () => getItems().map((item, i) => `${i + 1}. ${item.qty}x Größe ${item.size} (${formatEur(item.lineTotal)})`);
+    const getShirtsSummary = () => getItems().map((item, i) => `${i + 1}. ${item.qty}x Größe ${item.size}, ${SHIRT_COLOR} (${formatEur(item.lineTotal)})`);
 
     function isInternational() {
       const text = `${document.getElementById("city").value} ${document.getElementById("note").value}`.toLowerCase();
-      return /(österreich|schweiz|mallorca|spanien|ausland|international)/i.test(text);
+      return /(österreich|schweiz|mallorca|spanien|niederlande|belgien|luxemburg|dänemark|frankreich|italien|ausland|international|\bnl\b|\bbe\b|\blu\b|\bdk\b|\bfr\b|\bit\b)/i.test(text);
     }
 
     function getPayPalUrl(totalEur, abroad) {
@@ -367,6 +381,7 @@
         `Neue Bestellung – riu Palace Fanshirt (${currentOrderRef})`,
         "-----------------------------------------------------",
         `Bestellnummer: ${currentOrderRef}`,
+        `Farbe: ${SHIRT_COLOR}`,
         `Name: ${document.getElementById("name").value.trim() || "-"}`,
         `E-Mail: ${document.getElementById("email").value.trim() || "-"}`,
         `Adresse: ${document.getElementById("street").value.trim() || "-"}, ${document.getElementById("city").value.trim() || "-"}`,
@@ -392,19 +407,19 @@
       orderRefDisplay.textContent = currentOrderRef;
       paypalRefCode.textContent = currentOrderRef;
       hiddenOrderRef.value = currentOrderRef;
-      summaryQty.textContent = `${totalQty} ${totalQty === 1 ? "Shirt" : "Shirts"}`;
+      summaryQty.textContent = `${totalQty} ${totalQty === 1 ? "Shirt" : "Shirts"} (${SHIRT_COLOR})`;
       unitPriceLabel.textContent = `ab ${formatEur(BASE_PRICE_EUR)} / Shirt`;
       summaryTotal.textContent = abroad ? "auf Anfrage" : formatEur(totalEur);
       paypalFallback.href = getPayPalUrl(totalEur, abroad);
       waFallback.href = `https://wa.me/?text=${encodeURIComponent(buildOrderText())}`;
-      hiddenSubject.value = `Bestellung ${currentOrderRef} – riu Palace Fanshirt (${totalQty}x, ${formatEur(totalEur)})`;
+      hiddenSubject.value = `Bestellung ${currentOrderRef} – riu Palace Fanshirt (${totalQty}x Schwarz, ${formatEur(totalEur)})`;
       hiddenMessage.value = buildOrderText();
     }
 
     function addRow() {
       const row = document.createElement("div");
       row.className = "item-row";
-      row.innerHTML = `<div><label>Größe *</label><select class="shirt-size" required><option value="XS">XS</option><option value="S">S</option><option value="M" selected>M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option><option value="3XL">3XL (+1,00 €)</option><option value="4XL">4XL (+3,50 €)</option><option value="5XL">5XL (+3,50 €)</option></select></div><div><label>Menge *</label><input class="shirt-qty" type="number" min="1" value="1" required /></div><button type="button" class="btn btn-remove" onclick="removeRow(this)">×</button>`;
+      row.innerHTML = `<div><label>Größe (Schwarz) *</label><select class="shirt-size" required><option value="XS">XS</option><option value="S">S</option><option value="M" selected>M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option><option value="3XL">3XL (+1,00 €)</option><option value="4XL">4XL (+3,50 €)</option><option value="5XL">5XL (+3,50 €)</option></select></div><div><label>Menge *</label><input class="shirt-qty" type="number" min="1" value="1" required /></div><button type="button" class="btn btn-remove" onclick="removeRow(this)">×</button>`;
       rowsContainer.appendChild(row);
       syncUI();
     }
@@ -413,10 +428,25 @@
       if (rowsContainer.children.length > 1) { btn.parentElement.remove(); syncUI(); }
     }
 
-    function showSubmittedState(totalEur, abroad, paypalUrl, labelPrefix) {
+    function showSubmittedState(totalEur, abroad, paypalUrl, labelPrefix, refCode) {
       statusMsg.innerHTML = abroad
-        ? `${labelPrefix} (${currentOrderRef})! Auslandsversand nach Rückfrage. <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal öffnen</a>`
-        : `${labelPrefix} (${currentOrderRef})! Verwendungszweck: <strong>${currentOrderRef}</strong> · <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal (${formatEur(totalEur)}) öffnen</a>`;
+        ? `${labelPrefix} (${refCode})! Auslandsversand nach Rückfrage. <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal öffnen</a>`
+        : `${labelPrefix} (${refCode})! Verwendungszweck: <strong>${refCode}</strong> · <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal (${formatEur(totalEur)}) öffnen</a>`;
+    }
+
+    function finalizeSubmission(labelPrefix) {
+      pendingSubmit = false;
+      const totalEur = getTotalEur();
+      const abroad = isInternational();
+      const paypalUrl = getPayPalUrl(totalEur, abroad);
+      const submittedRef = lastSubmittedRef || currentOrderRef;
+
+      paypalFallback.href = paypalUrl;
+      window.open(paypalUrl, "_blank", "noopener");
+      showSubmittedState(totalEur, abroad, paypalUrl, labelPrefix, submittedRef);
+
+      // Neue Nummer erst für den nächsten Bestellvorgang vorbereiten, ohne das aktive Badge mitten im Zahlvorgang zu überschreiben
+      currentOrderRef = generateOrderRef();
     }
 
     form.addEventListener("submit", (e) => {
@@ -431,37 +461,27 @@
         return;
       }
       syncUI();
+      lastSubmittedRef = currentOrderRef;
       pendingSubmit = true;
-      const totalEur = getTotalEur();
-      const abroad = isInternational();
-      const paypalUrl = getPayPalUrl(totalEur, abroad);
 
       statusMsg.textContent = "Bestellung wird gesendet ...";
       setTimeout(() => {
         if (!pendingSubmit) return;
-        pendingSubmit = false;
-        window.open(paypalUrl, "_blank", "noopener");
-        showSubmittedState(totalEur, abroad, paypalUrl, "Bestellung abgeschickt");
-        currentOrderRef = generateOrderRef();
-        orderRefDisplay.textContent = currentOrderRef;
-        paypalRefCode.textContent = currentOrderRef;
+        finalizeSubmission("Bestellung abgeschickt");
       }, 450);
     });
 
     document.getElementById("web3formsFrame").addEventListener("load", () => {
       if (!pendingSubmit) return;
-      pendingSubmit = false;
-      const totalEur = getTotalEur();
-      const abroad = isInternational();
-      const paypalUrl = getPayPalUrl(totalEur, abroad);
-      window.open(paypalUrl, "_blank", "noopener");
-      showSubmittedState(totalEur, abroad, paypalUrl, "Bestellung gesendet");
-      currentOrderRef = generateOrderRef();
-      orderRefDisplay.textContent = currentOrderRef;
-      paypalRefCode.textContent = currentOrderRef;
+      finalizeSubmission("Bestellung gesendet");
     });
 
-    form.addEventListener("input", syncUI);
+    form.addEventListener("input", () => {
+      if (lastSubmittedRef && orderRefDisplay.textContent !== currentOrderRef) {
+        lastSubmittedRef = "";
+      }
+      syncUI();
+    });
     syncUI();
 
     const lightbox = document.getElementById("lightbox");
