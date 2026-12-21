@@ -34,10 +34,16 @@
     .step-card { background: #131313; border: 1px solid #262626; border-radius: 10px; padding: 0.9rem 1.05rem; font-size: 1.05rem; color: #e2e2e2; }
     .step-card strong { color: #ff6a52; display: block; margin-bottom: 0.2rem; font-size: 1.12rem; }
     @media (max-width: 780px) { .steps-box { grid-template-columns: 1fr; } .price-tag { text-align: left; } }
-    .specs-panel { margin-bottom: 1.35rem; background: #121212; border: 1px solid #282828; border-radius: 10px; padding: 1rem 1.15rem; }
-    .specs-panel summary { cursor: pointer; font-weight: 800; font-size: 1.15rem; color: #fff; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-    .specs-panel summary::after { content: "▾"; color: #ff6a52; font-size: 1.2rem; }
-    .specs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.75rem; margin-top: 0.95rem; }
+    .specs-panel { margin-top: 1.5rem; background: #141414; border: 1px solid #383838; border-left: 4px solid #ff6a52; border-radius: 12px; overflow: hidden; transition: border-color 0.2s ease, background-color 0.2s ease; }
+    .specs-panel:hover { border-color: #ff6a52; background: #181818; }
+    .specs-panel summary { cursor: pointer; font-weight: 800; font-size: 1.18rem; color: #fff; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.05rem 1.25rem; user-select: none; }
+    .specs-panel summary::-webkit-details-marker { display: none; }
+    .summary-meta { display: inline-flex; align-items: center; gap: 0.65rem; font-size: 0.95rem; font-weight: 700; color: #ff9c8a; }
+    .summary-toggle { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; background: #241715; border: 1px solid #59322b; color: #ff6a52; font-size: 1rem; transition: transform 0.2s ease; }
+    .specs-panel[open] .summary-toggle { transform: rotate(180deg); }
+    .specs-panel[open] summary { border-bottom: 1px solid #2b2b2b; }
+    .specs-body { padding: 1.1rem 1.25rem 1.25rem; }
+    .specs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.75rem; }
     .spec-item { background: #090909; border: 1px solid #222; border-radius: 8px; padding: 0.7rem 0.85rem; font-size: 1rem; }
     .spec-item span { display: block; color: #aaa; font-size: 0.88rem; }
     .spec-item strong { color: #fff; font-size: 1.05rem; }
@@ -122,61 +128,6 @@
         <div class="step-card"><strong>3. PayPal</strong>Danach PayPal mit Summe &amp; Bestellnummer öffnen.</div>
       </div>
 
-      <details class="specs-panel" open>
-        <summary>Produkteigenschaften &amp; Maßtabelle (SOL’S Imperial)</summary>
-        <div class="specs-grid">
-          <div class="spec-item"><span>Material</span><strong>100 % Baumwolle</strong></div>
-          <div class="spec-item"><span>Grammatur</span><strong>190 g/m²</strong></div>
-          <div class="spec-item"><span>Schnitt</span><strong>Regular (normal geschnitten)</strong></div>
-          <div class="spec-item"><span>Ärmel</span><strong>Kurzarm, Set-In</strong></div>
-        </div>
-        <div class="table-wrap">
-          <table class="size-table">
-            <thead>
-              <tr>
-                <th>Maß (cm)</th>
-                <th>XS</th>
-                <th>S</th>
-                <th>M</th>
-                <th>L</th>
-                <th>XL</th>
-                <th>XXL</th>
-                <th>3XL</th>
-                <th>4XL</th>
-                <th>5XL</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Länge (A)</strong></td>
-                <td>64</td>
-                <td>70</td>
-                <td>72</td>
-                <td>74</td>
-                <td>76</td>
-                <td>78</td>
-                <td>80</td>
-                <td>82</td>
-                <td>84</td>
-              </tr>
-              <tr>
-                <td><strong>Brustweite (B)</strong></td>
-                <td>48</td>
-                <td>50</td>
-                <td>53</td>
-                <td>56</td>
-                <td>59</td>
-                <td>62</td>
-                <td>65</td>
-                <td>68</td>
-                <td>71</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="size-note">Hinweis: Flach gemessen in cm (A = Länge, B = Brustweite). Bei 100 % Baumwolle im Zweifel eine Nummer größer wählen.</p>
-      </details>
-
       <form id="orderForm" action="https://api.web3forms.com/submit" method="POST" target="web3forms_frame">
         <input type="hidden" name="access_key" value="ca0ab702-7ced-4678-abec-c91f88123aea" />
         <input type="hidden" name="order_ref" id="hiddenOrderRef" value="" />
@@ -256,6 +207,69 @@
 
         <iframe name="web3forms_frame" id="web3formsFrame" style="display:none;" title="Formularversand"></iframe>
       </form>
+
+      <details class="specs-panel">
+        <summary>
+          <span>Produkteigenschaften &amp; Maßtabelle</span>
+          <span class="summary-meta">
+            <span id="specsToggleLabel">Ausklappen</span>
+            <span class="summary-toggle" aria-hidden="true">▾</span>
+          </span>
+        </summary>
+        <div class="specs-body">
+          <div class="specs-grid">
+            <div class="spec-item"><span>Material</span><strong>100 % Baumwolle</strong></div>
+            <div class="spec-item"><span>Grammatur</span><strong>190 g/m²</strong></div>
+            <div class="spec-item"><span>Schnitt</span><strong>Regular (normal geschnitten)</strong></div>
+            <div class="spec-item"><span>Ärmel</span><strong>Kurzarm, Set-In</strong></div>
+          </div>
+          <div class="table-wrap">
+            <table class="size-table">
+              <thead>
+                <tr>
+                  <th>Maß (cm)</th>
+                  <th>XS</th>
+                  <th>S</th>
+                  <th>M</th>
+                  <th>L</th>
+                  <th>XL</th>
+                  <th>XXL</th>
+                  <th>3XL</th>
+                  <th>4XL</th>
+                  <th>5XL</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Länge (A)</strong></td>
+                  <td>64</td>
+                  <td>70</td>
+                  <td>72</td>
+                  <td>74</td>
+                  <td>76</td>
+                  <td>78</td>
+                  <td>80</td>
+                  <td>82</td>
+                  <td>84</td>
+                </tr>
+                <tr>
+                  <td><strong>Brustweite (B)</strong></td>
+                  <td>48</td>
+                  <td>50</td>
+                  <td>53</td>
+                  <td>56</td>
+                  <td>59</td>
+                  <td>62</td>
+                  <td>65</td>
+                  <td>68</td>
+                  <td>71</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="size-note">Hinweis: Flach gemessen in cm (A = Länge, B = Brustweite). Bei 100 % Baumwolle im Zweifel eine Nummer größer wählen.</p>
+        </div>
+      </details>
     </section>
 
     <footer>
@@ -297,9 +311,15 @@
     const orderRefDisplay = document.getElementById("orderRefDisplay");
     const paypalRefCode = document.getElementById("paypalRefCode");
     const acceptTerms = document.getElementById("acceptTerms");
+    const specsPanel = document.querySelector(".specs-panel");
+    const specsToggleLabel = document.getElementById("specsToggleLabel");
 
     let currentOrderRef = "";
     let pendingSubmit = false;
+
+    specsPanel.addEventListener("toggle", () => {
+      specsToggleLabel.textContent = specsPanel.open ? "Einklappen" : "Ausklappen";
+    });
 
     function generateOrderRef() {
       const now = new Date();
