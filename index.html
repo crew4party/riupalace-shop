@@ -84,6 +84,8 @@
     .btn-remove { background: #3a1d1d; color: #ffb3b3; padding: 0.9rem 1.15rem; font-size: 1.3rem; }
     .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; margin-top: 1.35rem; }
     .btn-primary { background: #ff3b1f; color: #fff; min-width: min(100%, 420px); }
+    .btn-secondary { background: #1d1d1d; color: #fff; border: 1px solid #3a3a3a; font-size: 1rem; padding: 0.85rem 1.25rem; }
+    .btn-success { background: #1f6f3b; color: #fff; font-size: 1rem; padding: 0.85rem 1.25rem; }
     .fallback-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.25rem; margin-top: 0.75rem; font-size: 1rem; color: #bbb; }
     .fallback-links a { color: #7cc6ff; text-decoration: underline; }
     .status-msg { color: #7ef29d; font-size: 1.18rem; font-weight: 700; text-align: center; min-height: 1.6rem; margin-top: 0.85rem; }
@@ -93,6 +95,16 @@
     .lightbox.open { display: flex; }
     .lightbox img { max-width: 94vw; max-height: 88vh; border-radius: 10px; }
     .lightbox-close { position: fixed; top: 1rem; right: 1.25rem; background: #1b1b1b; color: #fff; border: 1px solid #333; border-radius: 999px; width: 44px; height: 44px; font-size: 1.4rem; cursor: pointer; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; padding: 1.25rem; z-index: 1000; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 540px; background: #121212; border: 1px solid #343434; border-radius: 14px; padding: 1.6rem; position: relative; }
+    .modal-card h3 { font-size: 1.45rem; margin-bottom: 0.5rem; color: #fff; }
+    .modal-card p { font-size: 1.02rem; color: #dcdcdc; margin-bottom: 0.85rem; }
+    .modal-ref-box { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; background: #090909; border: 1px solid #2b2b2b; border-radius: 10px; padding: 0.85rem 1rem; margin: 0.85rem 0 1rem; }
+    .modal-ref-box code { font-size: 1.2rem; color: #7cc6ff; font-weight: 800; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.1rem; }
+    .modal-close { position: absolute; top: 0.9rem; right: 1rem; background: #1e1e1e; color: #fff; border: 1px solid #3a3a3a; border-radius: 999px; width: 38px; height: 38px; font-size: 1.25rem; cursor: pointer; }
+    .modal-note { font-size: 0.94rem; color: #b6b6b6; margin-top: 0.75rem; }
     footer { margin-top: 2.25rem; padding-top: 1.25rem; border-top: 1px solid #1d1d1d; text-align: center; color: #a8a8a8; font-size: 1.02rem; }
     .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
   </style>
@@ -290,6 +302,31 @@
     </footer>
   </div>
 
+  <div id="paymentModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" id="modalClose" class="modal-close" aria-label="Schließen">×</button>
+      <h3 id="modalTitle">Bestellung erfasst &amp; PayPal öffnen</h3>
+      <p id="modalLead">Die Bestellbestätigung wurde an deine E-Mail-Adresse angestoßen. Bitte überweise jetzt den Betrag über PayPal:</p>
+
+      <div class="modal-ref-box">
+        <div>
+          <div style="font-size:0.85rem;color:#aaa;">Verwendungszweck / Bestellnummer</div>
+          <code id="modalRefCode">–</code>
+        </div>
+        <button type="button" id="copyRefBtn" class="btn btn-secondary">Nummer kopieren</button>
+      </div>
+
+      <p><strong>Betrag:</strong> <span id="modalAmount">–</span></p>
+
+      <div class="modal-actions">
+        <a id="modalPaypalLink" href="https://paypal.me/AlexIde84" target="_blank" rel="noopener" class="btn btn-primary" style="min-width:0;flex:1;">PayPal öffnen</a>
+        <button type="button" id="markPaidBtn" class="btn btn-success">Ich habe bezahlt</button>
+      </div>
+
+      <p id="modalStatus" class="modal-note">Hinweis: Bei PayPal.me erfolgt die Zahlungsprüfung manuell anhand der Bestellnummer.</p>
+    </div>
+  </div>
+
   <div id="lightbox" class="lightbox" aria-hidden="true">
     <button type="button" id="lightboxClose" class="lightbox-close">×</button>
     <img id="lightboxImg" src="" alt="Vergrößerte Ansicht" />
@@ -310,6 +347,7 @@
       "5XL": 3.50
     };
     const PAYPAL_USER = "AlexIde84";
+    const GMAIL_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxzSOs5zpXp9vE9B6Vbl-IwODC8QsynthchWW8aQmnPuYEYCnScZLhCuAbOnXqljLqK2/exec";
 
     const form = document.getElementById("orderForm");
     const submitBtn = document.getElementById("submitBtn");
@@ -329,6 +367,15 @@
     const acceptTerms = document.getElementById("acceptTerms");
     const specsPanel = document.querySelector(".specs-panel");
     const specsToggleLabel = document.getElementById("specsToggleLabel");
+
+    const paymentModal = document.getElementById("paymentModal");
+    const modalClose = document.getElementById("modalClose");
+    const modalRefCode = document.getElementById("modalRefCode");
+    const modalAmount = document.getElementById("modalAmount");
+    const modalPaypalLink = document.getElementById("modalPaypalLink");
+    const modalStatus = document.getElementById("modalStatus");
+    const copyRefBtn = document.getElementById("copyRefBtn");
+    const markPaidBtn = document.getElementById("markPaidBtn");
 
     let currentOrderRef = "";
     let activeSubmission = null;
@@ -400,6 +447,30 @@
       ].join("\n");
     }
 
+    function sendGmailConfirmation({ refCode, totalEur, abroad, paypalUrl }) {
+      if (!GMAIL_WEBHOOK_URL || GMAIL_WEBHOOK_URL.includes("HIER_DEINE")) return;
+      const customerName = document.getElementById("name").value.trim();
+      const customerEmail = document.getElementById("email").value.trim();
+      const address = `${document.getElementById("street").value.trim()}, ${document.getElementById("city").value.trim()}`;
+      const itemsSummary = getShirtsSummary().join("\n");
+      const totalFormatted = abroad ? "auf Anfrage" : formatEur(totalEur);
+
+      fetch(GMAIL_WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          order_ref: refCode,
+          customer_name: customerName,
+          email: customerEmail,
+          items_summary: itemsSummary,
+          address: address,
+          total_formatted: totalFormatted,
+          paypal_url: paypalUrl
+        })
+      }).catch(() => {});
+    }
+
     function syncUI() {
       if (!currentOrderRef) {
         currentOrderRef = generateOrderRef();
@@ -433,6 +504,14 @@
       if (rowsContainer.children.length > 1) { btn.parentElement.remove(); syncUI(); }
     }
 
+    function openPaymentModal({ refCode, totalEur, abroad, paypalUrl }) {
+      modalRefCode.textContent = refCode;
+      modalAmount.textContent = abroad ? "auf Anfrage (Auslandsversand)" : `${formatEur(totalEur)} (DE inkl. Versand)`;
+      modalPaypalLink.href = paypalUrl;
+      modalStatus.textContent = "Hinweis: Bei PayPal.me erfolgt die Zahlungsprüfung manuell anhand der Bestellnummer.";
+      paymentModal.classList.add("open");
+    }
+
     function completeSubmission(labelPrefix) {
       if (!activeSubmission) return;
       const { refCode, totalEur, abroad, paypalUrl } = activeSubmission;
@@ -448,6 +527,8 @@
       statusMsg.innerHTML = abroad
         ? `${labelPrefix} (${refCode})! Auslandsversand nach Rückfrage${popupNote}. <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal öffnen</a>`
         : `${labelPrefix} (${refCode})! Verwendungszweck: <strong>${refCode}</strong>${popupNote} · <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal (${formatEur(totalEur)}) öffnen</a>`;
+
+      openPaymentModal({ refCode, totalEur, abroad, paypalUrl });
 
       currentOrderRef = generateOrderRef();
       orderRefDisplay.textContent = currentOrderRef;
@@ -470,13 +551,11 @@
       const totalEur = getTotalEur();
       const abroad = isInternational();
       const paypalUrl = getPayPalUrl(totalEur, abroad);
+      const refCode = currentOrderRef;
 
-      activeSubmission = {
-        refCode: currentOrderRef,
-        totalEur,
-        abroad,
-        paypalUrl
-      };
+      activeSubmission = { refCode, totalEur, abroad, paypalUrl };
+      sendGmailConfirmation({ refCode, totalEur, abroad, paypalUrl });
+
       submitBtn.disabled = true;
       statusMsg.textContent = "Bestellung wird gesendet ...";
 
@@ -491,6 +570,25 @@
       completeSubmission("Bestellung gesendet");
     });
 
+    copyRefBtn.addEventListener("click", async () => {
+      const text = modalRefCode.textContent || "";
+      try {
+        await navigator.clipboard.writeText(text);
+        copyRefBtn.textContent = "Kopiert!";
+      } catch {
+        copyRefBtn.textContent = text;
+      }
+      setTimeout(() => { copyRefBtn.textContent = "Nummer kopieren"; }, 1800);
+    });
+
+    markPaidBtn.addEventListener("click", () => {
+      modalStatus.textContent = "Danke! Als bezahlt markiert – wir prüfen den Eingang anhand deiner Bestellnummer.";
+      statusMsg.innerHTML = `Zahlung als erledigt markiert (Nr. <strong>${modalRefCode.textContent}</strong>). Wir melden uns bei Fragen per E-Mail.`;
+    });
+
+    modalClose.addEventListener("click", () => paymentModal.classList.remove("open"));
+    paymentModal.addEventListener("click", (e) => { if (e.target === paymentModal) paymentModal.classList.remove("open"); });
+
     form.addEventListener("input", syncUI);
     syncUI();
 
@@ -504,6 +602,13 @@
     });
     document.getElementById("lightboxClose").addEventListener("click", () => lightbox.classList.remove("open"));
     lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        paymentModal.classList.remove("open");
+        lightbox.classList.remove("open");
+      }
+    });
   </script>
 </body>
 </html>
