@@ -26,12 +26,28 @@
     .order-box { background: #0d0d0d; border: 1px solid #262626; border-radius: 14px; padding: 1.85rem; font-size: 1.15rem; }
     .order-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.75rem; margin-bottom: 0.95rem; padding-bottom: 0.95rem; border-bottom: 1px solid #222; }
     .order-head h2 { font-size: 1.8rem; font-weight: 800; }
+    .order-ref-badge { font-size: 0.98rem; color: #e2e2e2; background: #161616; border: 1px solid #2f2f2f; padding: 0.35rem 0.8rem; border-radius: 999px; font-weight: 700; }
+    .order-ref-badge strong { color: #ff6a52; font-variant-numeric: tabular-nums; }
     .price-tag { font-size: 1.3rem; color: #ff6a52; font-weight: 800; text-align: right; }
     .price-sub { display: block; font-size: 1rem; color: #d4d4d4; font-weight: 500; margin-top: 0.2rem; }
     .steps-box { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 1.35rem; }
     .step-card { background: #131313; border: 1px solid #262626; border-radius: 10px; padding: 0.9rem 1.05rem; font-size: 1.05rem; color: #e2e2e2; }
     .step-card strong { color: #ff6a52; display: block; margin-bottom: 0.2rem; font-size: 1.12rem; }
     @media (max-width: 780px) { .steps-box { grid-template-columns: 1fr; } .price-tag { text-align: left; } }
+    .specs-panel { margin-bottom: 1.35rem; background: #121212; border: 1px solid #282828; border-radius: 10px; padding: 1rem 1.15rem; }
+    .specs-panel summary { cursor: pointer; font-weight: 800; font-size: 1.15rem; color: #fff; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    .specs-panel summary::after { content: "▾"; color: #ff6a52; font-size: 1.2rem; }
+    .specs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.75rem; margin-top: 0.95rem; }
+    .spec-item { background: #090909; border: 1px solid #222; border-radius: 8px; padding: 0.7rem 0.85rem; font-size: 1rem; }
+    .spec-item span { display: block; color: #aaa; font-size: 0.88rem; }
+    .spec-item strong { color: #fff; font-size: 1.05rem; }
+    .table-wrap { overflow-x: auto; margin-top: 0.95rem; border: 1px solid #262626; border-radius: 8px; }
+    table.size-table { width: 100%; border-collapse: collapse; font-size: 0.98rem; text-align: center; background: #080808; }
+    table.size-table th, table.size-table td { padding: 0.55rem 0.65rem; border-bottom: 1px solid #1e1e1e; border-right: 1px solid #1e1e1e; white-space: nowrap; }
+    table.size-table th:last-child, table.size-table td:last-child { border-right: none; }
+    table.size-table tr:last-child td { border-bottom: none; }
+    table.size-table th { background: #161616; color: #ff6a52; font-weight: 800; }
+    .size-note { margin-top: 0.65rem; font-size: 0.94rem; color: #bdbdbd; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.1rem; margin-bottom: 1.25rem; }
     .items-box { border: 1px solid #2b2b2b; border-radius: 10px; padding: 1.15rem; background: #080808; margin-bottom: 1.15rem; }
     .item-row { display: grid; grid-template-columns: 1fr 145px auto; gap: 0.8rem; align-items: end; margin-bottom: 0.8rem; }
@@ -40,14 +56,19 @@
     textarea { min-height: 115px; resize: vertical; }
     .summary-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-top: 1.1rem; padding: 1.05rem 1.2rem; border-radius: 8px; background: #141414; border: 1px solid #2e2e2e; font-size: 1.2rem; }
     .shipping-note { width: 100%; font-size: 1.05rem; color: #ccc; }
+    .consent-box { margin-top: 1.1rem; padding: 0.95rem 1.1rem; border-radius: 8px; background: #111; border: 1px solid #2e2e2e; }
+    .consent-label { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1.02rem; font-weight: 500; color: #eaeaea; cursor: pointer; margin-bottom: 0; line-height: 1.45; }
+    .consent-label input[type="checkbox"] { width: 22px; height: 22px; min-width: 22px; margin-top: 0.15rem; accent-color: #ff3b1f; cursor: pointer; }
+    .paypal-ref-hint { margin-top: 0.7rem; font-size: 0.98rem; color: #cfcfcf; text-align: center; }
+    .paypal-ref-hint code { background: #191919; border: 1px solid #333; padding: 0.12rem 0.45rem; border-radius: 5px; color: #7cc6ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 1.1rem 1.85rem; border-radius: 8px; text-decoration: none; font-weight: 800; cursor: pointer; border: none; font-size: 1.25rem; }
     .btn-add { background: #262626; color: #fff; padding: 0.8rem 1.25rem; font-size: 1.15rem; margin-top: 0.45rem; }
     .btn-remove { background: #3a1d1d; color: #ffb3b3; padding: 0.9rem 1.15rem; font-size: 1.3rem; }
-    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; margin-top: 1.45rem; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; margin-top: 1.35rem; }
     .btn-primary { background: #ff3b1f; color: #fff; min-width: min(100%, 420px); }
     .fallback-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.25rem; margin-top: 0.75rem; font-size: 1rem; color: #bbb; }
     .fallback-links a { color: #7cc6ff; text-decoration: underline; }
-    .status-msg { color: #7ef29d; font-size: 1.2rem; font-weight: 700; text-align: center; min-height: 1.6rem; margin-top: 0.85rem; }
+    .status-msg { color: #7ef29d; font-size: 1.18rem; font-weight: 700; text-align: center; min-height: 1.6rem; margin-top: 0.85rem; }
     .status-msg a { color: #7cc6ff; text-decoration: underline; margin-left: 0.35rem; }
     .hint { color: #d0d0d0; font-size: 1.08rem; margin-top: 0.8rem; text-align: center; }
     .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: none; align-items: center; justify-content: center; padding: 1.5rem; z-index: 999; }
@@ -71,9 +92,9 @@
     </header>
 
     <div class="trust-row">
-      <span>Unisex Regular Fit (S–XXL)</span>
+      <span>100 % Baumwolle · 190 g/m²</span>
+      <span>Regular Fit (XS–5XL)</span>
       <span>Lieferzeit bis zu 10 Werktage</span>
-      <span>Sammelbestellung · Bester Preis</span>
       <span>Versand DE inkl. · Ausland auf Anfrage</span>
     </div>
 
@@ -85,21 +106,80 @@
 
     <section id="bestellen" class="order-box">
       <div class="order-head">
-        <h2>Bestellung</h2>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.75rem;">
+          <h2>Bestellung</h2>
+          <span class="order-ref-badge">Nr.: <strong id="orderRefDisplay">–</strong></span>
+        </div>
         <div class="price-tag">
           <span id="unitPriceLabel"></span>
-          <span class="price-sub">Preis inkl. Versand in Deutschland, alle anderen Länder auf Anfrage</span>
+          <span class="price-sub">Preis inkl. Versand in Deutschland · 3XL +1,00 € · 4XL/5XL +3,50 € · Ausland auf Anfrage</span>
         </div>
       </div>
 
       <div class="steps-box">
         <div class="step-card"><strong>1. Ausfüllen</strong>Größen, Mengen und Lieferadresse eintragen.</div>
         <div class="step-card"><strong>2. Absenden</strong>Geht direkt per E-Mail an uns.</div>
-        <div class="step-card"><strong>3. PayPal</strong>Danach PayPal mit Summe öffnen (Ausland nach Rückfrage).</div>
+        <div class="step-card"><strong>3. PayPal</strong>Danach PayPal mit Summe &amp; Bestellnummer öffnen.</div>
       </div>
+
+      <details class="specs-panel" open>
+        <summary>Produkteigenschaften &amp; Maßtabelle (SOL’S Imperial)</summary>
+        <div class="specs-grid">
+          <div class="spec-item"><span>Material</span><strong>100 % Baumwolle</strong></div>
+          <div class="spec-item"><span>Grammatur</span><strong>190 g/m²</strong></div>
+          <div class="spec-item"><span>Schnitt</span><strong>Regular (normal geschnitten)</strong></div>
+          <div class="spec-item"><span>Ärmel</span><strong>Kurzarm, Set-In</strong></div>
+        </div>
+        <div class="table-wrap">
+          <table class="size-table">
+            <thead>
+              <tr>
+                <th>Maß (cm)</th>
+                <th>XS</th>
+                <th>S</th>
+                <th>M</th>
+                <th>L</th>
+                <th>XL</th>
+                <th>XXL</th>
+                <th>3XL</th>
+                <th>4XL</th>
+                <th>5XL</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Länge (A)</strong></td>
+                <td>64</td>
+                <td>70</td>
+                <td>72</td>
+                <td>74</td>
+                <td>76</td>
+                <td>78</td>
+                <td>80</td>
+                <td>82</td>
+                <td>84</td>
+              </tr>
+              <tr>
+                <td><strong>Brustweite (B)</strong></td>
+                <td>48</td>
+                <td>50</td>
+                <td>53</td>
+                <td>56</td>
+                <td>59</td>
+                <td>62</td>
+                <td>65</td>
+                <td>68</td>
+                <td>71</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="size-note">Hinweis: Flach gemessen in cm (A = Länge, B = Brustweite). Bei 100 % Baumwolle im Zweifel eine Nummer größer wählen.</p>
+      </details>
 
       <form id="orderForm" action="https://api.web3forms.com/submit" method="POST" target="web3forms_frame">
         <input type="hidden" name="access_key" value="ca0ab702-7ced-4678-abec-c91f88123aea" />
+        <input type="hidden" name="order_ref" id="hiddenOrderRef" value="" />
         <input type="hidden" name="subject" id="hiddenSubject" value="Bestellung riu Palace Fanshirt" />
         <input type="hidden" name="from_name" value="riu Palace Shop" />
         <input type="hidden" name="message" id="hiddenMessage" value="" />
@@ -122,11 +202,15 @@
               <div>
                 <label>Größe *</label>
                 <select class="shirt-size" required>
+                  <option value="XS">XS</option>
                   <option value="S">S</option>
                   <option value="M" selected>M</option>
                   <option value="L">L</option>
                   <option value="XL">XL</option>
                   <option value="XXL">XXL</option>
+                  <option value="3XL">3XL (+1,00 €)</option>
+                  <option value="4XL">4XL (+3,50 €)</option>
+                  <option value="5XL">5XL (+3,50 €)</option>
                 </select>
               </div>
               <div><label>Menge *</label><input class="shirt-qty" type="number" min="1" value="1" required /></div>
@@ -143,6 +227,17 @@
           <span>Gesamt (DE): <strong id="summaryTotal">–</strong></span>
           <span class="shipping-note">Lieferzeit bis zu 10 Werktage · Wir sammeln Bestellungen für den besten Preis · DE inkl. Versand, Ausland auf Anfrage.</span>
         </div>
+
+        <div class="consent-box">
+          <label class="consent-label" for="acceptTerms">
+            <input id="acceptTerms" type="checkbox" required />
+            <span>Ich akzeptiere, dass jedes Shirt als Sammelbestellung einzeln angefertigt wird, vom Umtausch ausgeschlossen ist und die Lieferzeit bis zu 10 Werktage beträgt. *</span>
+          </label>
+        </div>
+
+        <p class="paypal-ref-hint">
+          PayPal-Hinweis: Bitte bei der Zahlung im Verwendungszweck deine Bestellnummer <code id="paypalRefCode">–</code> angeben (Auslandsversand nach Rückfrage).
+        </p>
 
         <div class="actions">
           <button type="submit" id="submitBtn" class="btn btn-primary">Bestellung absenden &amp; zu PayPal</button>
@@ -174,7 +269,18 @@
   </div>
 
   <script>
-    const UNIT_PRICE_EUR = 24.90;
+    const BASE_PRICE_EUR = 24.90;
+    const SIZE_SURCHARGE_EUR = {
+      XS: 0,
+      S: 0,
+      M: 0,
+      L: 0,
+      XL: 0,
+      XXL: 0,
+      "3XL": 1.00,
+      "4XL": 3.50,
+      "5XL": 3.50
+    };
     const PAYPAL_USER = "AlexIde84";
 
     const form = document.getElementById("orderForm");
@@ -185,14 +291,44 @@
     const unitPriceLabel = document.getElementById("unitPriceLabel");
     const summaryQty = document.getElementById("summaryQty");
     const summaryTotal = document.getElementById("summaryTotal");
+    const hiddenOrderRef = document.getElementById("hiddenOrderRef");
     const hiddenSubject = document.getElementById("hiddenSubject");
     const hiddenMessage = document.getElementById("hiddenMessage");
+    const orderRefDisplay = document.getElementById("orderRefDisplay");
+    const paypalRefCode = document.getElementById("paypalRefCode");
+    const acceptTerms = document.getElementById("acceptTerms");
 
+    let currentOrderRef = "";
     let pendingSubmit = false;
 
+    function generateOrderRef() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "";
+      for (let i = 0; i < 4; i++) {
+        code += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return `RIU-${y}${m}${d}-${code}`;
+    }
+
     const formatEur = (v) => v.toLocaleString("de-DE", { style: "currency", currency: "EUR" });
-    const getTotalQty = () => [...rowsContainer.querySelectorAll(".shirt-qty")].reduce((s, el) => s + Math.max(1, parseInt(el.value, 10) || 1), 0);
-    const getShirtsSummary = () => [...rowsContainer.querySelectorAll(".item-row")].map((r, i) => `${i + 1}. ${Math.max(1, parseInt(r.querySelector(".shirt-qty").value, 10) || 1)}x Größe ${r.querySelector(".shirt-size").value}`);
+    const getUnitPrice = (size) => BASE_PRICE_EUR + (SIZE_SURCHARGE_EUR[size] || 0);
+
+    function getItems() {
+      return [...rowsContainer.querySelectorAll(".item-row")].map((r) => {
+        const size = r.querySelector(".shirt-size").value;
+        const qty = Math.max(1, parseInt(r.querySelector(".shirt-qty").value, 10) || 1);
+        const unitPrice = getUnitPrice(size);
+        return { size, qty, unitPrice, lineTotal: qty * unitPrice };
+      });
+    }
+
+    const getTotalQty = () => getItems().reduce((s, item) => s + item.qty, 0);
+    const getTotalEur = () => getItems().reduce((s, item) => s + item.lineTotal, 0);
+    const getShirtsSummary = () => getItems().map((item, i) => `${i + 1}. ${item.qty}x Größe ${item.size} (${formatEur(item.lineTotal)})`);
 
     function isInternational() {
       const text = `${document.getElementById("city").value} ${document.getElementById("note").value}`.toLowerCase();
@@ -206,16 +342,19 @@
 
     function buildOrderText() {
       const totalQty = getTotalQty();
+      const totalEur = getTotalEur();
       return [
-        "Neue Bestellung – riu Palace Fanshirt",
-        "-----------------------------------",
+        `Neue Bestellung – riu Palace Fanshirt (${currentOrderRef})`,
+        "-----------------------------------------------------",
+        `Bestellnummer: ${currentOrderRef}`,
         `Name: ${document.getElementById("name").value.trim() || "-"}`,
         `E-Mail: ${document.getElementById("email").value.trim() || "-"}`,
         `Adresse: ${document.getElementById("street").value.trim() || "-"}, ${document.getElementById("city").value.trim() || "-"}`,
         "Shirts:",
         ...getShirtsSummary(),
         `Gesamtmenge: ${totalQty}`,
-        `Preis (DE inkl. Versand): ${formatEur(totalQty * UNIT_PRICE_EUR)}`,
+        `Preis (DE inkl. Versand): ${formatEur(totalEur)}`,
+        `PayPal-Verwendungszweck: ${currentOrderRef}`,
         "Versand: Preis inkl. Versand in Deutschland, alle anderen Länder auf Anfrage",
         "Lieferzeit: bis zu 10 Werktage (Sammelbestellung für den besten Preis)",
         "Hinweis: Jedes Shirt wird einzeln angefertigt und ist daher vom Umtausch ausgeschlossen.",
@@ -224,22 +363,28 @@
     }
 
     function syncUI() {
+      if (!currentOrderRef) {
+        currentOrderRef = generateOrderRef();
+      }
       const totalQty = getTotalQty();
-      const totalEur = totalQty * UNIT_PRICE_EUR;
+      const totalEur = getTotalEur();
       const abroad = isInternational();
+      orderRefDisplay.textContent = currentOrderRef;
+      paypalRefCode.textContent = currentOrderRef;
+      hiddenOrderRef.value = currentOrderRef;
       summaryQty.textContent = `${totalQty} ${totalQty === 1 ? "Shirt" : "Shirts"}`;
-      unitPriceLabel.textContent = `${formatEur(UNIT_PRICE_EUR)} / Shirt`;
+      unitPriceLabel.textContent = `ab ${formatEur(BASE_PRICE_EUR)} / Shirt`;
       summaryTotal.textContent = abroad ? "auf Anfrage" : formatEur(totalEur);
       paypalFallback.href = getPayPalUrl(totalEur, abroad);
       waFallback.href = `https://wa.me/?text=${encodeURIComponent(buildOrderText())}`;
-      hiddenSubject.value = `Bestellung riu Palace Fanshirt (${totalQty}x)`;
+      hiddenSubject.value = `Bestellung ${currentOrderRef} – riu Palace Fanshirt (${totalQty}x, ${formatEur(totalEur)})`;
       hiddenMessage.value = buildOrderText();
     }
 
     function addRow() {
       const row = document.createElement("div");
       row.className = "item-row";
-      row.innerHTML = `<div><label>Größe *</label><select class="shirt-size" required><option value="S">S</option><option value="M" selected>M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option></select></div><div><label>Menge *</label><input class="shirt-qty" type="number" min="1" value="1" required /></div><button type="button" class="btn btn-remove" onclick="removeRow(this)">×</button>`;
+      row.innerHTML = `<div><label>Größe *</label><select class="shirt-size" required><option value="XS">XS</option><option value="S">S</option><option value="M" selected>M</option><option value="L">L</option><option value="XL">XL</option><option value="XXL">XXL</option><option value="3XL">3XL (+1,00 €)</option><option value="4XL">4XL (+3,50 €)</option><option value="5XL">5XL (+3,50 €)</option></select></div><div><label>Menge *</label><input class="shirt-qty" type="number" min="1" value="1" required /></div><button type="button" class="btn btn-remove" onclick="removeRow(this)">×</button>`;
       rowsContainer.appendChild(row);
       syncUI();
     }
@@ -248,15 +393,26 @@
       if (rowsContainer.children.length > 1) { btn.parentElement.remove(); syncUI(); }
     }
 
+    function showSubmittedState(totalEur, abroad, paypalUrl, labelPrefix) {
+      statusMsg.innerHTML = abroad
+        ? `${labelPrefix} (${currentOrderRef})! Auslandsversand nach Rückfrage. <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal öffnen</a>`
+        : `${labelPrefix} (${currentOrderRef})! Verwendungszweck: <strong>${currentOrderRef}</strong> · <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal (${formatEur(totalEur)}) öffnen</a>`;
+    }
+
     form.addEventListener("submit", (e) => {
       if (document.getElementById("company").value) {
         e.preventDefault();
         return;
       }
+      if (!acceptTerms.checked) {
+        e.preventDefault();
+        acceptTerms.focus();
+        statusMsg.textContent = "Bitte zuerst die Bestell- und Umtauschbedingungen bestätigen.";
+        return;
+      }
       syncUI();
       pendingSubmit = true;
-      const totalQty = getTotalQty();
-      const totalEur = totalQty * UNIT_PRICE_EUR;
+      const totalEur = getTotalEur();
       const abroad = isInternational();
       const paypalUrl = getPayPalUrl(totalEur, abroad);
 
@@ -265,23 +421,24 @@
         if (!pendingSubmit) return;
         pendingSubmit = false;
         window.open(paypalUrl, "_blank", "noopener");
-        statusMsg.innerHTML = abroad
-          ? `Bestellung abgeschickt! Auslandsversand nach Rückfrage. <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal öffnen</a>`
-          : `Bestellung abgeschickt! <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal (${formatEur(totalEur)}) öffnen</a>`;
+        showSubmittedState(totalEur, abroad, paypalUrl, "Bestellung abgeschickt");
+        currentOrderRef = generateOrderRef();
+        orderRefDisplay.textContent = currentOrderRef;
+        paypalRefCode.textContent = currentOrderRef;
       }, 450);
     });
 
     document.getElementById("web3formsFrame").addEventListener("load", () => {
       if (!pendingSubmit) return;
       pendingSubmit = false;
-      const totalQty = getTotalQty();
-      const totalEur = totalQty * UNIT_PRICE_EUR;
+      const totalEur = getTotalEur();
       const abroad = isInternational();
       const paypalUrl = getPayPalUrl(totalEur, abroad);
       window.open(paypalUrl, "_blank", "noopener");
-      statusMsg.innerHTML = abroad
-        ? `Bestellung gesendet! Auslandsversand nach Rückfrage. <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal öffnen</a>`
-        : `Bestellung gesendet! <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal (${formatEur(totalEur)}) öffnen</a>`;
+      showSubmittedState(totalEur, abroad, paypalUrl, "Bestellung gesendet");
+      currentOrderRef = generateOrderRef();
+      orderRefDisplay.textContent = currentOrderRef;
+      paypalRefCode.textContent = currentOrderRef;
     });
 
     form.addEventListener("input", syncUI);
