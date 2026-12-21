@@ -45,12 +45,10 @@
     .btn-remove { background: #3a1d1d; color: #ffb3b3; padding: 0.9rem 1.15rem; font-size: 1.3rem; }
     .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; margin-top: 1.45rem; }
     .btn-primary { background: #ff3b1f; color: #fff; }
-    .btn-primary:disabled { opacity: 0.65; cursor: wait; }
     .btn-paypal { background: #0070ba; color: #fff; }
     .btn-whatsapp { background: #25d366; color: #000; }
     .btn-copy { background: #2b2b2b; color: #fff; }
     .status-msg { color: #7ef29d; font-size: 1.2rem; font-weight: 700; text-align: center; min-height: 1.6rem; margin-top: 0.85rem; }
-    .status-msg.error { color: #ff8a80; }
     .status-msg a { color: #7cc6ff; text-decoration: underline; margin-left: 0.35rem; }
     .hint { color: #d0d0d0; font-size: 1.08rem; margin-top: 0.8rem; text-align: center; }
     .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: none; align-items: center; justify-content: center; padding: 1.5rem; z-index: 999; }
@@ -75,7 +73,8 @@
 
     <div class="trust-row">
       <span>Unisex Regular Fit (S–XXL)</span>
-      <span>Druck auf Bestellung</span>
+      <span>Lieferzeit bis zu 10 Werktage</span>
+      <span>Sammelbestellung · Bester Preis</span>
       <span>Versand DE inkl. · Ausland auf Anfrage</span>
     </div>
 
@@ -97,10 +96,10 @@
       <div class="steps-box">
         <div class="step-card"><strong>1. Ausfüllen</strong>Größen, Mengen und Lieferadresse eintragen.</div>
         <div class="step-card"><strong>2. Absenden</strong>Geht direkt per E-Mail an uns.</div>
-        <div class="step-card"><strong>3. PayPal</strong>Danach öffnet sich PayPal (Ausland nach Rückfrage).</div>
+        <div class="step-card"><strong>3. PayPal</strong>Danach PayPal mit Summe öffnen (Ausland nach Rückfrage).</div>
       </div>
 
-      <form id="orderForm" action="https://api.web3forms.com/submit" method="POST">
+      <form id="orderForm" action="https://api.web3forms.com/submit" method="POST" target="web3forms_frame">
         <input type="hidden" name="access_key" value="ca0ab702-7ced-4678-abec-c91f88123aea" />
         <input type="hidden" name="subject" id="hiddenSubject" value="Bestellung riu Palace Fanshirt" />
         <input type="hidden" name="from_name" value="riu Palace Shop" />
@@ -143,7 +142,7 @@
         <div class="summary-bar">
           <span>Auswahl: <strong id="summaryQty">1 Shirt</strong></span>
           <span>Gesamt (DE): <strong id="summaryTotal">–</strong></span>
-          <span class="shipping-note">Preis inkl. Versand in Deutschland, alle anderen Länder auf Anfrage.</span>
+          <span class="shipping-note">Lieferzeit bis zu 10 Werktage · Wir sammeln Bestellungen für den besten Preis · DE inkl. Versand, Ausland auf Anfrage.</span>
         </div>
 
         <div class="actions">
@@ -154,14 +153,17 @@
         </div>
         <div id="statusMsg" class="status-msg" role="status"></div>
         <p class="hint">
+          Lieferzeit bis zu 10 Werktage – wir sammeln Bestellungen, damit wir euch den besten Preis anbieten können.
           Hinweis: Jedes Shirt wird einzeln angefertigt und ist daher vom Umtausch ausgeschlossen.
           Bei Lieferungen außerhalb Deutschlands bitte vorab die Versandkosten anfragen.
         </p>
+
+        <iframe name="web3forms_frame" id="web3formsFrame" style="display:none;" title="Formularversand"></iframe>
       </form>
     </section>
 
     <footer>
-      Fan- &amp; Nostalgie-Merchandise · Jedes Shirt wird einzeln angefertigt und ist daher vom Umtausch ausgeschlossen · Keine offizielle Hotelbuchungsseite.
+      Fan- &amp; Nostalgie-Merchandise · Lieferzeit bis zu 10 Werktage · Jedes Shirt wird einzeln angefertigt und ist daher vom Umtausch ausgeschlossen · Keine offizielle Hotelbuchungsseite.
     </footer>
   </div>
 
@@ -171,13 +173,10 @@
   </div>
 
   <script>
-    const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
-    const WEB3FORMS_ACCESS_KEY = "ca0ab702-7ced-4678-abec-c91f88123aea";
     const UNIT_PRICE_EUR = 24.90;
     const PAYPAL_USER = "AlexIde84";
 
     const form = document.getElementById("orderForm");
-    const submitBtn = document.getElementById("submitBtn");
     const paypalBtn = document.getElementById("paypalBtn");
     const rowsContainer = document.getElementById("shirtRows");
     const waBtn = document.getElementById("waBtn");
@@ -188,6 +187,8 @@
     const summaryTotal = document.getElementById("summaryTotal");
     const hiddenSubject = document.getElementById("hiddenSubject");
     const hiddenMessage = document.getElementById("hiddenMessage");
+
+    let pendingSubmit = false;
 
     const formatEur = (v) => v.toLocaleString("de-DE", { style: "currency", currency: "EUR" });
     const getTotalQty = () => [...rowsContainer.querySelectorAll(".shirt-qty")].reduce((s, el) => s + Math.max(1, parseInt(el.value, 10) || 1), 0);
@@ -216,6 +217,7 @@
         `Gesamtmenge: ${totalQty}`,
         `Preis (DE inkl. Versand): ${formatEur(totalQty * UNIT_PRICE_EUR)}`,
         "Versand: Preis inkl. Versand in Deutschland, alle anderen Länder auf Anfrage",
+        "Lieferzeit: bis zu 10 Werktage (Sammelbestellung für den besten Preis)",
         "Hinweis: Jedes Shirt wird einzeln angefertigt und ist daher vom Umtausch ausgeschlossen.",
         `Anmerkung: ${document.getElementById("note").value.trim() || "-"}`
       ].join("\n");
@@ -246,65 +248,48 @@
       if (rowsContainer.children.length > 1) { btn.parentElement.remove(); syncUI(); }
     }
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (document.getElementById("company").value) return;
-
+    form.addEventListener("submit", (e) => {
+      if (document.getElementById("company").value) {
+        e.preventDefault();
+        return;
+      }
       syncUI();
+      pendingSubmit = true;
       const totalQty = getTotalQty();
       const totalEur = totalQty * UNIT_PRICE_EUR;
       const abroad = isInternational();
       const paypalUrl = getPayPalUrl(totalEur, abroad);
 
-      submitBtn.disabled = true;
-      statusMsg.classList.remove("error");
       statusMsg.textContent = "Bestellung wird gesendet ...";
-
-      try {
-        const res = await fetch(WEB3FORMS_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({
-            access_key: WEB3FORMS_ACCESS_KEY,
-            subject: hiddenSubject.value,
-            from_name: "riu Palace Shop",
-            name: document.getElementById("name").value.trim(),
-            email: document.getElementById("email").value.trim(),
-            message: hiddenMessage.value
-          })
-        });
-        const data = await res.json();
-        if (!res.ok || !data.success) throw new Error(data.message || "Fehler");
-
-        const link = document.createElement("a");
-        link.href = paypalUrl;
-        link.target = "_blank";
-        link.rel = "noopener";
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-
+      setTimeout(() => {
+        if (!pendingSubmit) return;
+        pendingSubmit = false;
+        window.open(paypalUrl, "_blank", "noopener");
         statusMsg.innerHTML = abroad
-          ? `Bestellung ist raus! Versand außerhalb DE wird nach Rückfrage berechnet. <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal öffnen</a>`
-          : `Bestellung ist raus! <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal (${formatEur(totalEur)}) öffnen</a>`;
-        form.reset();
-        syncUI();
-      } catch {
-        statusMsg.classList.add("error");
-        statusMsg.innerHTML = `Direktversand fehlgeschlagen – bitte „Text kopieren“ oder WhatsApp nutzen und danach <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal öffnen</a>.`;
-      } finally {
-        submitBtn.disabled = false;
-      }
+          ? `Bestellung abgeschickt! Auslandsversand nach Rückfrage. <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal öffnen</a>`
+          : `Bestellung abgeschickt! <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal (${formatEur(totalEur)}) öffnen</a>`;
+      }, 450);
+    });
+
+    document.getElementById("web3formsFrame").addEventListener("load", () => {
+      if (!pendingSubmit) return;
+      pendingSubmit = false;
+      const totalQty = getTotalQty();
+      const totalEur = totalQty * UNIT_PRICE_EUR;
+      const abroad = isInternational();
+      const paypalUrl = getPayPalUrl(totalEur, abroad);
+      window.open(paypalUrl, "_blank", "noopener");
+      statusMsg.innerHTML = abroad
+        ? `Bestellung gesendet! Auslandsversand nach Rückfrage. <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal öffnen</a>`
+        : `Bestellung gesendet! <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal (${formatEur(totalEur)}) öffnen</a>`;
     });
 
     copyBtn.addEventListener("click", async () => {
       syncUI();
       try {
         await navigator.clipboard.writeText(buildOrderText());
-        statusMsg.classList.remove("error");
         statusMsg.textContent = "Bestelltext kopiert.";
       } catch {
-        statusMsg.classList.add("error");
         statusMsg.textContent = "Kopieren nicht möglich.";
       }
     });
