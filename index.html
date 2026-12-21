@@ -77,8 +77,8 @@
     .consent-box { margin-top: 1.1rem; padding: 0.95rem 1.1rem; border-radius: 8px; background: #111; border: 1px solid #2e2e2e; }
     .consent-label { display: flex; align-items: flex-start; gap: 0.75rem; font-size: 1.02rem; font-weight: 500; color: #eaeaea; cursor: pointer; margin-bottom: 0; line-height: 1.45; }
     .consent-label input[type="checkbox"] { width: 22px; height: 22px; min-width: 22px; margin-top: 0.15rem; accent-color: #ff3b1f; cursor: pointer; }
-    .paypal-ref-hint { margin-top: 0.7rem; font-size: 0.98rem; color: #cfcfcf; text-align: center; }
-    .paypal-ref-hint code { background: #191919; border: 1px solid #333; padding: 0.12rem 0.45rem; border-radius: 5px; color: #7cc6ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .paypal-ref-hint { margin-top: 0.9rem; padding: 0.85rem 1rem; border-radius: 8px; background: #141414; border: 1px solid #2f2f2f; font-size: 1.18rem; color: #f0f0f0; text-align: center; line-height: 1.45; }
+    .paypal-ref-hint code { background: #1f1f1f; border: 1px solid #444; padding: 0.16rem 0.55rem; border-radius: 6px; color: #7cc6ff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 1.1rem 1.85rem; border-radius: 8px; text-decoration: none; font-weight: 800; cursor: pointer; border: none; font-size: 1.25rem; }
     .btn-add { background: #262626; color: #fff; padding: 0.8rem 1.25rem; font-size: 1.15rem; margin-top: 0.45rem; }
     .btn-remove { background: #3a1d1d; color: #ffb3b3; padding: 0.9rem 1.15rem; font-size: 1.3rem; }
@@ -145,6 +145,7 @@
         <input type="hidden" name="order_ref" id="hiddenOrderRef" value="" />
         <input type="hidden" name="subject" id="hiddenSubject" value="Bestellung riu Palace Fanshirt" />
         <input type="hidden" name="from_name" value="riu Palace Shop" />
+        <input type="hidden" name="replyto" id="hiddenReplyTo" value="" />
         <input type="hidden" name="message" id="hiddenMessage" value="" />
 
         <div class="hp-field" aria-hidden="true">
@@ -311,6 +312,7 @@
     const PAYPAL_USER = "AlexIde84";
 
     const form = document.getElementById("orderForm");
+    const submitBtn = document.getElementById("submitBtn");
     const paypalFallback = document.getElementById("paypalFallback");
     const rowsContainer = document.getElementById("shirtRows");
     const waFallback = document.getElementById("waFallback");
@@ -320,6 +322,7 @@
     const summaryTotal = document.getElementById("summaryTotal");
     const hiddenOrderRef = document.getElementById("hiddenOrderRef");
     const hiddenSubject = document.getElementById("hiddenSubject");
+    const hiddenReplyTo = document.getElementById("hiddenReplyTo");
     const hiddenMessage = document.getElementById("hiddenMessage");
     const orderRefDisplay = document.getElementById("orderRefDisplay");
     const paypalRefCode = document.getElementById("paypalRefCode");
@@ -328,8 +331,8 @@
     const specsToggleLabel = document.getElementById("specsToggleLabel");
 
     let currentOrderRef = "";
-    let lastSubmittedRef = "";
-    let pendingSubmit = false;
+    let activeSubmission = null;
+    let fallbackTimer = null;
 
     specsPanel.addEventListener("toggle", () => {
       specsToggleLabel.textContent = specsPanel.open ? "Einklappen" : "Ausklappen";
@@ -374,13 +377,13 @@
       return abroad || !(totalEur > 0) ? base : `${base}/${totalEur.toFixed(2)}`;
     }
 
-    function buildOrderText() {
+    function buildOrderText(refCode) {
       const totalQty = getTotalQty();
       const totalEur = getTotalEur();
       return [
-        `Neue Bestellung – riu Palace Fanshirt (${currentOrderRef})`,
+        `Neue Bestellung – riu Palace Fanshirt (${refCode})`,
         "-----------------------------------------------------",
-        `Bestellnummer: ${currentOrderRef}`,
+        `Bestellnummer: ${refCode}`,
         `Farbe: ${SHIRT_COLOR}`,
         `Name: ${document.getElementById("name").value.trim() || "-"}`,
         `E-Mail: ${document.getElementById("email").value.trim() || "-"}`,
@@ -389,7 +392,7 @@
         ...getShirtsSummary(),
         `Gesamtmenge: ${totalQty}`,
         `Preis (DE inkl. Versand): ${formatEur(totalEur)}`,
-        `PayPal-Verwendungszweck: ${currentOrderRef}`,
+        `PayPal-Verwendungszweck: ${refCode}`,
         "Versand: Preis inkl. Versand in Deutschland, alle anderen Länder auf Anfrage",
         "Lieferzeit: bis zu 10 Werktage (Sammelbestellung für den besten Preis)",
         "Hinweis: Jedes Shirt wird einzeln angefertigt und ist daher vom Umtausch ausgeschlossen.",
@@ -404,16 +407,18 @@
       const totalQty = getTotalQty();
       const totalEur = getTotalEur();
       const abroad = isInternational();
+      const orderText = buildOrderText(currentOrderRef);
       orderRefDisplay.textContent = currentOrderRef;
       paypalRefCode.textContent = currentOrderRef;
       hiddenOrderRef.value = currentOrderRef;
+      hiddenReplyTo.value = document.getElementById("email").value.trim();
       summaryQty.textContent = `${totalQty} ${totalQty === 1 ? "Shirt" : "Shirts"}`;
       unitPriceLabel.textContent = `ab ${formatEur(BASE_PRICE_EUR)} / Shirt`;
       summaryTotal.textContent = abroad ? "auf Anfrage" : formatEur(totalEur);
       paypalFallback.href = getPayPalUrl(totalEur, abroad);
-      waFallback.href = `https://wa.me/?text=${encodeURIComponent(buildOrderText())}`;
+      waFallback.href = `https://wa.me/?text=${encodeURIComponent(orderText)}`;
       hiddenSubject.value = `Bestellung ${currentOrderRef} – riu Palace Fanshirt (${totalQty}x, ${formatEur(totalEur)})`;
-      hiddenMessage.value = buildOrderText();
+      hiddenMessage.value = orderText;
     }
 
     function addRow() {
@@ -428,24 +433,26 @@
       if (rowsContainer.children.length > 1) { btn.parentElement.remove(); syncUI(); }
     }
 
-    function showSubmittedState(totalEur, abroad, paypalUrl, labelPrefix, refCode) {
+    function completeSubmission(labelPrefix) {
+      if (!activeSubmission) return;
+      const { refCode, totalEur, abroad, paypalUrl } = activeSubmission;
+      activeSubmission = null;
+      if (fallbackTimer) {
+        clearTimeout(fallbackTimer);
+        fallbackTimer = null;
+      }
+      submitBtn.disabled = false;
+
+      const popup = window.open(paypalUrl, "_blank", "noopener");
+      const popupNote = popup ? "" : " (Pop-up ggf. blockiert)";
       statusMsg.innerHTML = abroad
-        ? `${labelPrefix} (${refCode})! Auslandsversand nach Rückfrage. <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal öffnen</a>`
-        : `${labelPrefix} (${refCode})! Verwendungszweck: <strong>${refCode}</strong> · <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal (${formatEur(totalEur)}) öffnen</a>`;
-    }
-
-    function finalizeSubmission(labelPrefix) {
-      pendingSubmit = false;
-      const totalEur = getTotalEur();
-      const abroad = isInternational();
-      const paypalUrl = getPayPalUrl(totalEur, abroad);
-      const submittedRef = lastSubmittedRef || currentOrderRef;
-
-      paypalFallback.href = paypalUrl;
-      window.open(paypalUrl, "_blank", "noopener");
-      showSubmittedState(totalEur, abroad, paypalUrl, labelPrefix, submittedRef);
+        ? `${labelPrefix} (${refCode})! Auslandsversand nach Rückfrage${popupNote}. <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal öffnen</a>`
+        : `${labelPrefix} (${refCode})! Verwendungszweck: <strong>${refCode}</strong>${popupNote} · <a href="${paypalUrl}" target="_blank" rel="noopener">PayPal (${formatEur(totalEur)}) öffnen</a>`;
 
       currentOrderRef = generateOrderRef();
+      orderRefDisplay.textContent = currentOrderRef;
+      paypalRefCode.textContent = currentOrderRef;
+      hiddenOrderRef.value = currentOrderRef;
     }
 
     form.addEventListener("submit", (e) => {
@@ -460,27 +467,31 @@
         return;
       }
       syncUI();
-      lastSubmittedRef = currentOrderRef;
-      pendingSubmit = true;
+      const totalEur = getTotalEur();
+      const abroad = isInternational();
+      const paypalUrl = getPayPalUrl(totalEur, abroad);
 
+      activeSubmission = {
+        refCode: currentOrderRef,
+        totalEur,
+        abroad,
+        paypalUrl
+      };
+      submitBtn.disabled = true;
       statusMsg.textContent = "Bestellung wird gesendet ...";
-      setTimeout(() => {
-        if (!pendingSubmit) return;
-        finalizeSubmission("Bestellung abgeschickt");
-      }, 450);
+
+      if (fallbackTimer) clearTimeout(fallbackTimer);
+      fallbackTimer = setTimeout(() => {
+        completeSubmission("Bestellung abgeschickt");
+      }, 1200);
     });
 
     document.getElementById("web3formsFrame").addEventListener("load", () => {
-      if (!pendingSubmit) return;
-      finalizeSubmission("Bestellung gesendet");
+      if (!activeSubmission) return;
+      completeSubmission("Bestellung gesendet");
     });
 
-    form.addEventListener("input", () => {
-      if (lastSubmittedRef && orderRefDisplay.textContent !== currentOrderRef) {
-        lastSubmittedRef = "";
-      }
-      syncUI();
-    });
+    form.addEventListener("input", syncUI);
     syncUI();
 
     const lightbox = document.getElementById("lightbox");
