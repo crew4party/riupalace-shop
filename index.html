@@ -4,7 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>riu Palace – Legend of Playa de Palma T-Shirt</title>
-  <link rel="icon" type="image/png" href="Logo.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="Logo.png?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="Logo.png?v=2" />
+  <link rel="apple-touch-icon" href="Logo.png?v=2" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     html { scroll-behavior: smooth; }
@@ -289,10 +291,9 @@
 
     <header>
       <img
-        src="Logo.png"
+        src="Logo.png?v=2"
         alt="riu Palace Logo"
         class="brand-logo"
-        onerror="this.onerror=null;this.src='Riu_vorne.png';"
       />
       <p class="lead">Legend of Playa de Palma (1983 – 2015) – Schwarzes T-Shirt mit Brust- und Rückenprint.</p>
     </header>
@@ -305,26 +306,26 @@
 
     <section aria-label="Produkt- und Playa-Galerie">
       <div class="hero-pair">
-        <figure class="media-card shirt-card" data-full="Riu_vorne.png">
-          <img src="Riu_vorne.png" alt="riu Palace T-Shirt Vorderseite" />
+        <figure class="media-card shirt-card" data-full="Riu_vorne.png?v=2">
+          <img src="Riu_vorne.png?v=2" alt="riu Palace T-Shirt Vorderseite" />
         </figure>
-        <figure class="media-card shirt-card" data-full="Riu_hinten.png">
-          <img src="Riu_hinten.png" alt="riu Palace T-Shirt Rückseite" />
+        <figure class="media-card shirt-card" data-full="Riu_hinten.png?v=2">
+          <img src="Riu_hinten.png?v=2" alt="riu Palace T-Shirt Rückseite" />
         </figure>
       </div>
 
       <div class="story-strip">
-        <figure class="media-card" data-full="Riu_Mann_quer.jpeg">
-          <img src="Riu_Mann_quer.jpeg" alt="riu Palace vor dem Eingang" />
+        <figure class="media-card" data-full="Riu_Mann_quer.jpeg?v=2">
+          <img src="Riu_Mann_quer.jpeg?v=2" alt="riu Palace vor dem Eingang" />
         </figure>
-        <figure class="media-card" data-full="Riu_Frau.jpeg">
-          <img src="Riu_Frau.jpeg" alt="riu Palace vor der Schlager Suite" />
+        <figure class="media-card" data-full="Riu_Frau.jpeg?v=2">
+          <img src="Riu_Frau.jpeg?v=2" alt="riu Palace vor der Schlager Suite" />
         </figure>
-        <figure class="media-card" data-full="Riu_braun.jpeg">
-          <img src="Riu_braun.jpeg" alt="riu Palace auf Steinhintergrund" />
+        <figure class="media-card" data-full="Riu_braun.jpeg?v=2">
+          <img src="Riu_braun.jpeg?v=2" alt="riu Palace auf Steinhintergrund" />
         </figure>
-        <figure class="media-card" data-full="Riu_grauerbg.jpeg">
-          <img src="Riu_grauerbg.jpeg" alt="riu Palace auf grauem Hintergrund" />
+        <figure class="media-card" data-full="Riu_grauerbg.jpeg?v=2">
+          <img src="Riu_grauerbg.jpeg?v=2" alt="riu Palace auf grauem Hintergrund" />
         </figure>
       </div>
     </section>
@@ -420,7 +421,7 @@
 
   <script>
     const SHOP_EMAIL = "bestellung@riupalace.shop";
-    const UNIT_PRICE_EUR = 24.90; // Bei Bedarf anpassen (0 für ausgeblendet)
+    const UNIT_PRICE_EUR = 24.90;
 
     const form = document.getElementById("orderForm");
     const rowsContainer = document.getElementById("shirtRows");
